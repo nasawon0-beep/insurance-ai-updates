@@ -1,12 +1,12 @@
 {
-  "version": "2.5.17",
-  "pub_date": "2026-11-10T01:58:18Z",
-  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.17-windows/Insurance.AI_2.5.17_x64-setup.exe",
-  "fileName": "Insurance.AI_2.5.17_x64-setup.exe",
-  "fileSize": "182,948,211 bytes",
+  "version": "2.5.19",
+  "pub_date": "2026-11-18T02:06:37Z",
+  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.19-windows/Insurance_AI_2.5.19_x64-setup.exe",
+  "fileName": "Insurance_AI_2.5.19_x64-setup.exe",
+  "fileSize": "200,916,422 bytes",
   "checksum": {
-    "sha256": "fdf2853be160b38089d815f3f49397546b6cac425fb90b14188d88580a758c93"
+    "sha256": "fc91a1af1ba5e9fee19e4cb37b34929a6419f0d8628fb627b234fab764fb6e52"
   },
-  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEpieXpPMnZHeVBrMnROWEFyczI5b29uMitpQ203SE1NOFRLcDRXeC9Wem9xOE8yK01mKzREY2dXV1VDNzZEa0Rqai9RWG5wSTVwV0lhZmN6WXRPemc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0MjcwMjEyCWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4xN194NjQtc2V0dXAuZXhlClhxVlRaMXNoT2dxbVdUZHd0SmtzVjlHUmp5N1ZzTkVmOGFIWm9BRlZVSEVEZ0xHNHlsdkIrRUdHN3ZQTFd1RG9wRFZJZWdva3RldkpMVXhIdFFTZENRPT0K",
-  "notes": "모아둠 2.5.17 · 공용 연결 동의·허용 해제, 해제 기기 목록 숨김, 업무 초기화·복원. 초기화는 폰 자료·등록·키·원본 PDF를 유지하며 동기화를 중지합니다. 정상 백업 복원 후 직접 연결을 재개합니다. UAC GUI·실폰 동기화 전체 검증은 완료되지 않았습니다."
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEtCYzczT1pJV2NwWUZSZ1dLalNqczlmYXowZU1Ka2E0UG5YMEJSMUZseC85blpQOWI2MWVoWkFVQU81MlNaZU5TbXBKWW1lOEpjRVlWeVQ2ZWowcXdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0ODc3Mjc5CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4xOV94NjQtc2V0dXAuZXhlCitVT29ldnpBenFLSktKVGpyb0lCQm9obU05ZVJRcXdPODRHa1F4Z2ZHWUQ5c3VUMS9RWVFTTjBacEpwVzB6bkZNQlRJemRlTE1QYUdHemo0SjVyU0RnPT0K",
+  "notes": "모아둠 2.5.19 · 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
 }
