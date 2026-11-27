@@ -1,0 +1,31 @@
+/* Original editable line icons; 24 × 24, 1.8px stroke. No external dependency. */
+const iconPaths={
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+users:'<circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 4v3"/>',
+home:'<path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/>',
+shield:'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8 12 3 3 5-6"/>',
+doc:'<path d="M6 3h8l5 5v13H6ZM14 3v6h5M9 13h7M9 17h7"/>',
+chart:'<path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7"/>',
+chat:'<path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.8-5A9 9 0 1 1 21 11Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>',
+sync:'<path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/>',
+chevron:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m15 5-7 7 7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
+phone:'<path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a16 16 0 0 1-7-7l2-2Z"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/>',
+edit:'<path d="m14 4 6 6M4 20l5-1L21 7l-4-4L5 15ZM4 10v11h15v-7"/>',
+plus:'<path d="M12 4v16M4 12h16"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',
+bell:'<path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3ZM9 21h6"/>',
+settings:'<path d="m9 3-1 3-3 1 1 4-3 2 2 3h3l2 5 4-1 1-3 4-1-1-4 3-2-2-3h-3l-2-4Z"/><circle cx="12" cy="12" r="3"/>',
+spark:'<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>',
+filter:'<path d="M3 4h18l-7 8v7l-4 2v-9Z"/>',
+building:'<path d="M5 21V6l7-3 7 3v15M3 21h18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/>',
+heart:'<path d="M20.5 5.5a5 5 0 0 0-8.5 2 5 5 0 0 0-8.5-2C-1 11 12 21 12 21S25 11 20.5 5.5Z"/><path d="m6 12 3-1 2 3 2-5 2 3h3"/>',
+cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>',
+bed:'<path d="M3 4v17m18-9v9M3 17h18M7 12V8h11a3 3 0 0 1 3 3v6M3 12h18"/>',
+wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18M16 12h5v5h-5Z"/>',
+briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12l9 3 9-3M12 12v5"/>',
+check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',
+empty:'<path d="m4 4 16 0 2 13h-6l-2 3h-4l-2-3H2ZM4 4v13m16-13v13"/>',
+more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+function icon(name,cls=''){return `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]||iconPaths.doc}</svg>`}
+function logo(){return '<span class="brand"><svg width="25" height="26" viewBox="0 0 28 28" aria-hidden="true"><path fill="#1761ff" d="m2 7 5-4 7 7 7-7 5 4v15l-5 3V12l-7 7-7-7v13l-5-3Z"/><path fill="#5a9dff" d="m2 7 5-4v9l-5 4Zm19 5 5-5v15l-5 3Z"/></svg><b>모아둠</b></span>'}
