@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>모아둠 계정</title>
+<title>마이페이지 | 모아둠</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/central/central.css">
 </head>
 <body>
 <header><div class="in"><a class="home" href="../">모아둠</a><span class="who" id="who"></span></div></header>
 <main class="narrow">
-  <h1>모아둠 계정</h1>
-  <p class="lead">PC 앱과 같은 계정입니다. 고객 자료와 별도로 계정·회원 정보와 이용권을 관리합니다.</p>
+  <h1>마이페이지</h1>
+  <p class="lead">회원정보와 이용기간을 한곳에서 관리하세요. 모아둠 PC 프로그램과 같은 이메일 계정으로 로그인합니다.</p>
 
   <section class="notice" id="notReady" hidden role="status">
     <strong>회원가입·로그인 연결 준비 중</strong>
@@ -27,6 +27,7 @@
   </section>
 
   <section class="card" id="authCard" hidden>
+    <p class="muted">로그인하면 회원정보 수정, 이용권 확인, 비밀번호 재설정, 문의·탈퇴 요청을 이용할 수 있습니다.</p>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tabLogin" aria-selected="true">로그인</button>
       <button type="button" role="tab" id="tabSignup" aria-selected="false">회원가입</button>
@@ -45,7 +46,9 @@
   </section>
 
   <section class="card" id="meCard" hidden>
-    <h2>내 계정</h2>
+    <nav class="mypage-nav" aria-label="마이페이지 메뉴"><a href="#entitlementSection">내 이용권</a><a href="#profileDetails" id="profileShortcut">회원정보</a><a href="#accountHelp">계정·문의</a></nav>
+    <section id="entitlementSection" aria-labelledby="entitlementTitle">
+    <h2 id="entitlementTitle">내 계정·이용권</h2>
     <dl>
       <dt>이메일</dt><dd id="meEmail"></dd>
       <dt>이용 상태</dt><dd id="meSub"></dd>
@@ -54,10 +57,12 @@
     </dl>
     <p class="muted" id="meNote"></p>
     <div class="row">
+      <button type="button" id="refreshBtn">이용 상태 새로고침</button>
       <button type="button" id="logoutBtn">로그아웃</button>
       <a id="adminLink" href="../admin/" hidden>회원 이용권 관리</a>
     </div>
     <div class="msg" id="meMsg" role="status"></div>
+    </section>
     <details id="profileDetails">
       <summary>내 회원 정보 수정·삭제</summary>
       <form id="profileForm">
@@ -66,6 +71,18 @@
       </form>
       <p class="msg" id="profileMsg" role="status"></p>
     </details>
+    <section class="account-help" id="accountHelp" aria-labelledby="accountHelpTitle">
+      <h2 id="accountHelpTitle">계정 관리·고객 지원</h2>
+      <div class="account-links">
+        <a href="reset.html"><strong>비밀번호 재설정</strong><span>가입 이메일로 재설정 링크 받기</span></a>
+        <a href="../guide/"><strong>사용 설명서</strong><span>PC 설치와 Android 연결 안내</span></a>
+        <a href="mailto:nasawon0@gmail.com?subject=%EB%AA%A8%EC%95%84%EB%91%A0%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98"><strong>이용 문의</strong><span>이용권·프로그램 관련 문의</span></a>
+        <a href="mailto:nasawon0@gmail.com?subject=%EB%AA%A8%EC%95%84%EB%91%A0%20%ED%9A%8C%EC%9B%90%ED%83%88%ED%87%B4%20%EC%9A%94%EC%B2%AD"><strong>회원탈퇴 요청</strong><span>이메일로 요청 · 담당자 확인 후 처리</span></a>
+      </div>
+      <p class="muted">탈퇴 요청은 메일 앱을 엽니다. 직접 메일을 보내야 요청이 전달되며, 버튼을 누르는 것만으로 계정이 삭제되지는 않습니다. 메일 앱이 없으면 nasawon0@gmail.com으로 문의해 주세요.</p>
+      <p class="muted">선택 회원정보만 지우려면 위의 ‘선택정보 삭제·동의 철회’를 이용하세요. 계정 탈퇴와 기기에 보관된 고객자료 삭제는 별도입니다.</p>
+      <p class="muted">현재 자동결제는 없습니다. 결제·구독 관리는 결제 기능 도입 시 안내합니다.</p>
+    </section>
   </section>
   <p class="muted"><a href="../terms/">서비스 이용약관</a> · <a href="mailto:nasawon0@gmail.com">고객 문의·탈퇴·개인정보 요청</a></p>
   <p class="muted">플로우원 · 대표 나상원<br>사업자등록번호 392-40-01414</p>
@@ -106,6 +123,8 @@
   $("tabSignup").onclick = () => setMode("signup");
 
   async function render() {
+    $("adminLink").hidden = true;
+    C.setMsg($("meMsg"), "");
     let session = null;
     try { session = (await C.sb().auth.getSession()).data.session; } catch (e) { C.setMsg($("authMsg"), C.ko(e), "err"); }
     if (!session) { $("authCard").hidden = false; $("meCard").hidden = true; $("who").textContent = ""; $("signupClosed").hidden = signupOpen; accountProfile.fill(null); $("profileDetails").open = false; C.setMsg($("profileMsg"), ""); return; }
@@ -185,7 +204,21 @@
   }
   $("profileForm").onsubmit = ev => { ev.preventDefault(); saveProfile(false); };
   $("profileDelete").onclick = () => saveProfile(true);
-  $("logoutBtn").onclick = async () => { await C.sb().auth.signOut({ scope: "local" }); await render(); };
+  $("profileShortcut").onclick = () => { $("profileDetails").open = true; };
+  $("refreshBtn").onclick = async () => {
+    $("refreshBtn").disabled = true;
+    try { await render(); } finally { $("refreshBtn").disabled = false; }
+  };
+  $("logoutBtn").onclick = async () => {
+    $("logoutBtn").disabled = true;
+    try {
+      const { error } = await C.sb().auth.signOut({ scope: "local" });
+      if (error) throw error;
+      setMode("login");
+      await render();
+    } catch (e) { C.setMsg($("meMsg"), C.ko(e), "err"); }
+    finally { $("logoutBtn").disabled = false; }
+  };
   C.loadSdk().then(render, (e) => { $("authCard").hidden = false; C.setMsg($("authMsg"), C.ko(e), "err"); });
 })();
 </script>

@@ -88,14 +88,14 @@ def test_admin_has_no_public_entry_and_requires_server_role() -> None:
 
 def test_main_page_links_to_account_on_desktop_and_mobile() -> None:
     index = read(INDEX)
-    assert '<a class="nav-account" href="account/">가입·로그인</a>' in index
+    assert '<a class="nav-account" href="account/">마이페이지</a>' in index
     # Navigation is now shared external CSS; mobile keeps every primary link visible.
     assert 'href="assets/site.css"' in index
     css = read(ROOT / "assets" / "site.css")
     assert "@media(max-width:620px)" in css
     assert ".nav a:not(.nav-cta){display:none}" not in css
     assert ".nav-account{display:none}" not in css
-    assert '<a href="account/">모아둠 계정</a>' in index
+    assert '<a href="account/">마이페이지</a>' in index
 
 
 def test_callback_urls_are_page_relative() -> None:

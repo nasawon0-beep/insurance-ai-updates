@@ -65,6 +65,14 @@ input:disabled{background:var(--mist);color:var(--muted)}
 .profile-fields select:focus-visible{outline:3px solid var(--moa-primary);outline-offset:3px}
 #profileDetails{margin-top:20px}
 #profileDetails summary{cursor:pointer;min-height:44px;padding:10px 0}
+.mypage-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.mypage-nav a{padding:10px 12px;background:var(--mint-soft);color:var(--teal-dark);border-radius:8px;text-decoration:none;font-size:13px}
+.account-help{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.account-links{display:grid;gap:10px}
+.account-links a{display:block;padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.account-links a:hover{background:var(--mint-soft)}
+.account-links span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+#meCard dd,header .who{overflow-wrap:anywhere;min-width:0}
 
 header a.home {display:inline-flex;align-items:center;gap:9px;min-height:44px}
 header a.home::before {content:"";width:28px;height:28px;background:url('../brand/moadoom-mark-m.svg') center/contain no-repeat}
