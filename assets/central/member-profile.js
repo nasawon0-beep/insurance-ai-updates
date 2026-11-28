@@ -1,15 +1,19 @@
 /* Optional self-reported profile. Never use user_metadata for roles or entitlements. */
 (function () {
-  const fields = ['name', 'gender', 'company', 'branch', 'birthdate'];
-  const labels = { name: '이름', gender: '성별', company: '소속 회사', branch: '지점', birthdate: '생년월일' };
-  const version = '2026-11-28';
+  const basicFields = ['name', 'birthdate', 'gender', 'company'];
+  const extraFields = ['branch', 'job_title', 'work_region'];
+  const fields = [...basicFields, ...extraFields];
+  const labels = { name: '이름', gender: '성별', company: '소속 회사', branch: '지점', birthdate: '생년월일', job_title: '직책', work_region: '활동지역 (시·도)' };
+  const version = '2026-11-28-2';
   function mount(host, prefix) {
-    host.innerHTML = `<fieldset class="profile-fields"><legend>회원 정보 (모두 선택)</legend>
-      <p class="muted">회원 구분·상담 응대 시 참고할 정보입니다. 필요한 항목만 입력하세요. 입력하지 않아도 가입과 이용이 가능합니다.</p>
-      ${fields.map(key => `<label for="${prefix}-${key}">${labels[key]} (선택)</label>` + (key === 'gender'
+    const input = key => `<label for="${prefix}-${key}">${labels[key]} (선택)</label>` + (key === 'gender'
         ? `<select id="${prefix}-${key}"><option value="">선택 안 함</option><option value="female">여성</option><option value="male">남성</option><option value="other">기타</option></select>`
-        : `<input id="${prefix}-${key}" type="${key === 'birthdate' ? 'date' : 'text'}" ${key === 'birthdate' ? '' : 'maxlength="80"'} autocomplete="${{name:'name',company:'organization',birthdate:'bday'}[key] || 'off'}">`)).join('')}
-      <p class="muted">수집 항목: 입력한 이름·성별·소속 회사·지점·생년월일. 목적: 회원 구분 및 문의·상담 응대 시 참고. 보유기간: 선택정보 삭제·동의 철회 또는 회원탈퇴 처리 시까지. 동의를 거부해도 가입·이용에 불이익이 없습니다.</p>
+        : `<input id="${prefix}-${key}" type="${key === 'birthdate' ? 'date' : 'text'}" ${key === 'birthdate' ? '' : 'maxlength="80"'} autocomplete="${{name:'name',company:'organization',birthdate:'bday',job_title:'organization-title'}[key] || 'off'}">`);
+    host.innerHTML = `<fieldset class="profile-fields"><legend>회원 정보</legend>
+      <p class="muted">회원 구분·상담 응대 시 참고할 정보입니다. 필요한 항목만 입력하세요. 입력하지 않아도 가입과 이용이 가능합니다.</p>
+      <h3>기본정보</h3>${basicFields.map(input).join('')}
+      <details class="profile-extra"><summary>추가정보 (선택)</summary>${extraFields.map(input).join('')}<p class="muted">활동지역은 시·도까지만 입력하세요. 상세 주소는 필요하지 않습니다.</p></details>
+      <p class="muted">수집 항목: 입력한 이름·성별·소속 회사·지점·생년월일·직책·활동지역. 목적: 회원 구분 및 문의·상담 응대 시 참고. 보유기간: 선택정보 삭제·동의 철회 또는 회원탈퇴 처리 시까지. 동의를 거부해도 가입·이용에 불이익이 없습니다.</p>
       <label class="profile-consent"><input id="${prefix}-consent" type="checkbox">[선택] 입력한 회원 정보의 수집·이용에 동의합니다.</label>
       <p class="muted">로그인 후 내 계정에서 선택정보를 수정·삭제할 수 있습니다. 계정 탈퇴 및 기타 개인정보 요청: <a href="mailto:nasawon0@gmail.com">nasawon0@gmail.com</a></p>
     </fieldset>`;
