@@ -1,0 +1,18 @@
+/* Moadoom shared UI contract: product design/ui-tokens.json. */
+:root {
+  --moa-primary: #0055ff;
+  --moa-ink: #08163c;
+  --moa-muted: #5b6883;
+  --moa-line: #e4e9f2;
+  --moa-pale: #edf4ff;
+  --moa-canvas: #f7f9fc;
+  --moa-success: #065f60;
+  --moa-successSoft: #c2f5e9;
+  --moa-error: #b3261e;
+  --moa-darkSurface: #111e34;
+  --moa-darkInk: #e5edff;
+  --moa-darkMuted: #a6b3cd;
+  --moa-darkAccent: #6f9eff;
+  --moa-buttonRadius: 8px;
+  --moa-cardRadius: 10px;
+}
