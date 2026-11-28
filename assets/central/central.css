@@ -86,3 +86,10 @@ input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible {
 .notice {border-color:var(--moa-line)}
 @media(max-width:480px){.tabs,.opts{flex-wrap:wrap}.tabs button{flex-basis:40%}header .in{flex-wrap:wrap}.row input{min-width:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.billing-summary,.billing-record,.billing-confirm{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;min-width:0}
+.billing-summary{background:var(--mint-soft)}
+.billing-record p,.billing-summary p{margin:7px 0;font-size:14px}
+.billing-order{overflow-wrap:anywhere;color:var(--muted);font-size:12px!important}
+.billing-confirm button{margin:8px 8px 0 0}
+.billing-confirm select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--white);font:inherit}
+.billing-management-content{min-width:0}

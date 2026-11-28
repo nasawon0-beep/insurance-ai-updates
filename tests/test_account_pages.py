@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 PAGES = [ROOT / "account" / "index.html", ROOT / "account" / "reset.html", ROOT / "admin" / "index.html"]
 CENTRAL = ROOT / "assets" / "central"
-ALL = PAGES + [CENTRAL / "central.js", CENTRAL / "central.css", CENTRAL / "config.js"]
+ALL = PAGES + [CENTRAL / "central.js", CENTRAL / "central.css", CENTRAL / "config.js", CENTRAL / "billing-management.js"]
 PROJECT_URL = "https://fhdushntttxbfwkxylhz.supabase.co"
 
 

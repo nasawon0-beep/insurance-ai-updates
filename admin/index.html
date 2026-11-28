@@ -30,6 +30,7 @@
     <div class="msg" id="loginMsg" role="status"></div>
   </section>
 
+  <section class="card" id="billingRefundsCard" hidden><h2>환불 요청</h2><p class="muted">접수된 요청을 확인합니다. 실제 환불은 토스 처리 결과를 확인한 뒤 완료로 안내해야 합니다.</p><div id="billingRefunds"></div></section>
   <div class="grid" id="console" hidden>
     <div>
       <section class="card">
@@ -124,10 +125,12 @@
 </main>
 <script src="../assets/central/config.js"></script>
 <script src="../assets/central/central.js"></script>
+<script src="../assets/central/billing-management.js"></script>
 <script>
 (function () {
   const C = window.MoadoomCentral;
   const $ = (id) => document.getElementById(id);
+  const billingRefunds = window.MoadoomBillingManagement.mount($("billingRefunds"), C, true);
   const ACTION = { trial_auto: "자동 무료체험", trial: "무료체험 지정", term: "기간지정", lifetime: "무기한 무료", adjust: "연장·단축", suspend: "이용정지", resume: "정지 해제" };
   const MAIL_KIND = { welcome_trial: "체험 시작 안내", entitlement_changed: "이용 상태 변경 안내", expiry_notice: "종료 전 안내" };
   const MAIL_STATUS = { queued: "발송 대기", sending: "발송 중", sent: "발송됨", failed: "발송 실패" };
@@ -155,6 +158,7 @@
     return data;
   }
   function showLogin(msg) {
+    billingRefunds.reset(); $("billingRefundsCard").hidden = true;
     $("loginCard").hidden = false; $("console").hidden = true; $("logoutBtn").hidden = true; $("who").textContent = "";
     if (msg) C.setMsg($("loginMsg"), msg, "err");
   }
@@ -171,6 +175,8 @@
       $("who").textContent = `${data.session.user.email} · ${me.role === "owner" ? "소유자" : "관리자"}`;
       $("loginCard").hidden = true; $("console").hidden = false; $("logoutBtn").hidden = false;
       $("noticeSave").disabled = myRole !== "owner";
+      $("billingRefundsCard").hidden = false;
+      billingRefunds.load(data.session.user.id);
       try { const st = await rpc("moadoom_admin_settings"); $("noticeDays").value = (st.expiry_notice_days || []).join(","); } catch (e) { C.setMsg($("noticeMsg"), C.ko(e), "err"); }
       await search();
     } catch (e) {
