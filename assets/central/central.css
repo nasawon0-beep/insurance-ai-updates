@@ -56,6 +56,15 @@ th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertic
 .notice p{margin:4px 0 0}
 input:disabled{background:var(--mist);color:var(--muted)}
 [hidden]{display:none!important}
+.profile-fields{border:1px solid var(--line);border-radius:10px;padding:12px;margin:18px 0;min-width:0}
+.profile-fields legend{font-weight:650;font-size:14px;padding:0 5px}
+.profile-fields select{font:inherit;width:100%;min-height:48px;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink)}
+.profile-fields input{min-width:0;max-width:100%}
+.profile-fields .profile-consent{display:flex;align-items:flex-start;gap:8px;color:var(--ink)}
+.profile-consent input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:0 0 20px;margin-top:2px}
+.profile-fields select:focus-visible{outline:3px solid var(--moa-primary);outline-offset:3px}
+#profileDetails{margin-top:20px}
+#profileDetails summary{cursor:pointer;min-height:44px;padding:10px 0}
 
 header a.home {display:inline-flex;align-items:center;gap:9px;min-height:44px}
 header a.home::before {content:"";width:28px;height:28px;background:url('../brand/moadoom-mark-m.svg') center/contain no-repeat}
