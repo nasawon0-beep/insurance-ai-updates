@@ -12,9 +12,9 @@ WINDOWS_LATEST = ROOT / "api" / "windows-latest.json"
 WINDOWS_TEST = ROOT / "api" / "windows-brand-test.json"
 LOGO = ROOT / "assets" / "brand" / "moadoom-icon-b.svg"
 RELEASE_TAG = "v2.5.21-windows"
-ANDROID_RELEASE_TAG = "android-phase15-sync-test"
+ANDROID_RELEASE_TAG = "android-phase16-sync-test"
 WINDOWS_ASSET = "Insurance_AI_2.5.21_x64-setup.exe"
-ANDROID_ASSET = "Moadoom_Android_1.0.0-phase15_debug.apk"
+ANDROID_ASSET = "Moadoom_Android_1.0.0-phase16_debug.apk"
 WINDOWS_URL = 'https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.21-windows/Insurance_AI_2.5.21_x64-setup.exe'
 ANDROID_URL = f"https://github.com/nasawon0-beep/insurance-ai/releases/download/{ANDROID_RELEASE_TAG}/{ANDROID_ASSET}"
 WINDOWS_SIGNATURE = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE9kRGxkN2JnUE9Ud3BUS0Z1UEQyVkJNZGowSEo5ZitBZzJOcDV3Q041cWIzZ1dONjV3RS8rdFdveUIwUmdJZENEdVRwelU5dWxBTy95b2pMQW9vUXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjkxNzE0CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yMV94NjQtc2V0dXAuZXhlCjU4L014bENiRUVxR3FxMHRMazlrcVl0ams3Z1JTL3NVZFM2NVBuK29YZ1hCeHc2WStPR0gzaGVBREJ5NFFJeTFGbFBld2RGRnZXbTJtclpwRXhoN0FRPT0K"
@@ -54,17 +54,17 @@ def test_windows_stable_and_updater_metadata_match_verified_setup() -> None:
         assert "release_status" not in stable and "release_status" not in latest
 
 
-def test_android_metadata_is_explicitly_phase15_debug_beta() -> None:
+def test_android_metadata_is_explicitly_phase16_debug_beta() -> None:
     data = json.loads(ANDROID.read_text(encoding="utf-8"))
     assert data["status"] == "test"
-    assert data["versionCode"] == 15
-    assert data["versionName"] == "1.0.0-phase15"
+    assert data["versionCode"] == 16
+    assert data["versionName"] == "1.0.0-phase16"
     assert data["releaseType"] == "debug"
     assert data["minimumAndroid"] == "8.0"
     assert data["downloadUrl"] == ANDROID_URL
     assert data["fileName"] == ANDROID_ASSET
-    assert data["fileSize"] == "32,696,813 bytes"
-    assert data["checksum"]["sha256"] == "cf89af919adb7baaf220bc21eeb2d80b841ab2024ce117b60c8e7795d4557f72"
+    assert data["fileSize"] == "32,697,496 bytes"
+    assert data["checksum"]["sha256"] == "e5d0f6d98be146efea6ecf6334b52b25d5ead6e69dd5d1c709d0b0aecee9885a"
     assert any("기존 주소로 한 번 정상 연결" in item for item in data["requirements"])
     warning_text = " ".join(data["warnings"])
     assert "debug APK" in warning_text
@@ -86,7 +86,7 @@ def test_windows_stable_is_separate_from_old_brand_test_candidate() -> None:
     assert candidate["downloadUrl"].endswith("/" + WINDOWS_TEST_ASSET)
 
 
-def test_download_ui_links_stable_windows_and_phase15_android() -> None:
+def test_download_ui_links_stable_windows_and_phase16_android() -> None:
     html = INDEX.read_text(encoding="utf-8")
     assert f'href="{WINDOWS_URL}"' in html
     assert f'href="{ANDROID_URL}"' in html
@@ -99,7 +99,7 @@ def test_download_ui_links_stable_windows_and_phase15_android() -> None:
     assert ">APK 다운로드<" in html
     assert "Android 8.0 이상 · PC와 같은 Wi-Fi에서 연결" in html
     assert ">베타<" in html
-    assert "베타 · 1.0.0-phase15" in html
+    assert "베타 · 1.0.0-phase16" in html
     assert "가족 연결" in html
     assert "모아둠 계정 가입·로그인과 7일 무료체험을 반영한 최신 검수 버전입니다." in html
     assert "개발용 서명 APK" in html
