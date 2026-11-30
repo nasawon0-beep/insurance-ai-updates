@@ -1,12 +1,12 @@
 {
-  "version": "2.5.24",
-  "pub_date": "2026-11-30T14:40:39Z",
-  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.24-windows/Insurance_AI_2.5.24_x64-setup.exe",
-  "fileName": "Insurance_AI_2.5.24_x64-setup.exe",
-  "fileSize": "204,071,044 bytes",
+  "version": "2.5.25",
+  "pub_date": "2026-11-30T16:46:42Z",
+  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.25-windows/Insurance_AI_2.5.25_x64-setup.exe",
+  "fileName": "Insurance_AI_2.5.25_x64-setup.exe",
+  "fileSize": "204,113,249 bytes",
   "checksum": {
-    "sha256": "1c693a9745b8d5943eebf42d279d8f2c678d338c87724d4452189b4c5e682482"
+    "sha256": "a20c57f1aee6311861bf31833ab454884d9966a7fd0888bce31a4de9f7761140"
   },
-  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbFBWYkk0Q3hCWnk1am1tbHJnaWRoV25BUGZMMnA1Q25ZTmVrOVArTThTZkJtbnhEZ0VidVNNeHh2aHZONGdXTHYxSU5MaFAwbVNySkZ4azV0V3RGYnc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDQ5MzkyCWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yNF94NjQtc2V0dXAuZXhlCjJzUVF3cWN4SGVPQnI5dFZ2TVZPWjdjaXNYZXhwODFvd3ZMRlYvRVVkM2ZZQUNlSUpTSnd6R0QyQnpWK0ZjNVJKVVdsL3Q4S3RsK01weDJ3RXFCVUJRPT0K",
-  "notes": "모아둠 2.5.24 · 메리츠 간편형 담보를 읽고, KB 가입금액이 미기재된 담보는 부족액을 확인 필요로 표시합니다. 자료분석 메뉴 네 가지를 구분하고 원본 표에 펼쳐보기를 추가했습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE5yVVVoblo1U3VYaXc0aENQM2F1ZEhMWUZhMUNjM2o5TTBhREk1OFk2eXZmOURPU1E2alJLQ0RJd29hZkhxRnVBZmZwWHNoci9FQVZORnVYMkprTlFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDU2OTc5CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yNV94NjQtc2V0dXAuZXhlCmFwZ3RERVNZUE8xNFpXT3VtYlN2RWpPWGJ1TmNBczF6bnRmVDhXK0FhZXJ4VnFiMldWMHE1SEMwTXpsVElMUFRYU05ZdHBaVkxQQ1FOb0FFNWpncUJRPT0K",
+  "notes": "모아둠 2.5.25 · 한글 보장금액과 표의 단위를 함께 읽고, 확인이 필요한 금액은 원본 쪽에서 대조할 수 있습니다. 고객 전환 시 이전 분석을 지우고, 일괄 저장 되돌리기의 일시 오류 후 재시도를 지원합니다. 신규 고객 등록 로그와 내보내기 안내를 개선했습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
 }
