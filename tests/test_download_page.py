@@ -11,13 +11,13 @@ WINDOWS = ROOT / "api" / "windows.json"
 WINDOWS_LATEST = ROOT / "api" / "windows-latest.json"
 WINDOWS_TEST = ROOT / "api" / "windows-brand-test.json"
 LOGO = ROOT / "assets" / "brand" / "moadoom-icon-b.svg"
-RELEASE_TAG = "v2.5.21-windows"
+RELEASE_TAG = "v2.5.23-windows"
 ANDROID_RELEASE_TAG = "android-phase19-sync-test"
-WINDOWS_ASSET = "Insurance_AI_2.5.21_x64-setup.exe"
+WINDOWS_ASSET = "Insurance_AI_2.5.23_x64-setup.exe"
 ANDROID_ASSET = "Moadoom_Android_1.0.0-phase19_debug.apk"
-WINDOWS_URL = 'https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.21-windows/Insurance_AI_2.5.21_x64-setup.exe'
+WINDOWS_URL = 'https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.23-windows/Insurance_AI_2.5.23_x64-setup.exe'
 ANDROID_URL = f"https://github.com/nasawon0-beep/insurance-ai/releases/download/{ANDROID_RELEASE_TAG}/{ANDROID_ASSET}"
-WINDOWS_SIGNATURE = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE9kRGxkN2JnUE9Ud3BUS0Z1UEQyVkJNZGowSEo5ZitBZzJOcDV3Q041cWIzZ1dONjV3RS8rdFdveUIwUmdJZENEdVRwelU5dWxBTy95b2pMQW9vUXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjkxNzE0CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yMV94NjQtc2V0dXAuZXhlCjU4L014bENiRUVxR3FxMHRMazlrcVl0ams3Z1JTL3NVZFM2NVBuK29YZ1hCeHc2WStPR0gzaGVBREJ5NFFJeTFGbFBld2RGRnZXbTJtclpwRXhoN0FRPT0K"
+WINDOWS_SIGNATURE = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE5CdjIza0VOajMwbUhucDBkWlg3TXVZbEphS3YwZ0tIeXMzSG9peWdLRjlFZ04yQzVhZWRrVTJ3dkQyWWh6Q1c5VXh4cVRsKytJZzZrQjAvaVk3cUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDM4MDA2CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yM194NjQtc2V0dXAuZXhlClBPcDdKcG11UG8wcGVhOTNzTUs1dnBaNEFJdWVLY0Q1dHdud09WczJRaWxBeFVFTG9FdzlwNnVKcG5Kb2xub2RLRkp6N0xiSjdjSmNEMEE5SDBocUFBPT0K"
 WINDOWS_TEST_TAG = "v2.5.5-brand-b-test.2"
 WINDOWS_TEST_ASSET = "Moadoom_2.5.5_brand-b-test.2_x64-setup.exe"
 
@@ -35,13 +35,13 @@ def test_original_b_logo_is_preserved_and_selected_m_logo_is_referenced() -> Non
 def test_windows_stable_and_updater_metadata_match_verified_setup() -> None:
     stable = json.loads(WINDOWS.read_text(encoding="utf-8"))
     latest = json.loads(WINDOWS_LATEST.read_text(encoding="utf-8"))
-    assert stable["version"] == "2.5.21"
+    assert stable["version"] == "2.5.23"
     assert stable["url"] == WINDOWS_URL
     assert stable["fileName"] == WINDOWS_ASSET
-    assert stable["fileSize"] == "203,382,323 bytes"
-    assert stable["checksum"]["sha256"] == "95a0e6310b637c7885d11867e7088bd3525839f92e3adde8d84c243be7a2ee1a"
+    assert stable["fileSize"] == "204,108,439 bytes"
+    assert stable["checksum"]["sha256"] == "be77f06ec01c2a671e729f8b1d03b3878b513921301c786a93353bd6db08b89d"
     assert stable["signature"] == WINDOWS_SIGNATURE
-    assert latest["version"] == "v2.5.21"
+    assert latest["version"] == "v2.5.23"
     assert set(latest["platforms"]) == {"windows-x86_64"}
     updater = latest["platforms"]["windows-x86_64"]
     assert updater["url"] == WINDOWS_URL
@@ -78,7 +78,7 @@ def test_android_metadata_is_explicitly_phase19_debug_beta() -> None:
 def test_windows_stable_is_separate_from_old_brand_test_candidate() -> None:
     stable = json.loads(WINDOWS.read_text(encoding="utf-8"))
     candidate = json.loads(WINDOWS_TEST.read_text(encoding="utf-8"))
-    assert stable["version"] == "2.5.21"
+    assert stable["version"] == "2.5.23"
     assert stable["url"] == WINDOWS_URL
     assert candidate["channel"] == "brand-test"
     assert candidate["internalVersion"] == "2.5.5"
@@ -95,7 +95,7 @@ def test_download_ui_links_stable_windows_and_phase19_android() -> None:
     assert f'href="{ANDROID_URL}"' in html
     assert html.count('<article class="download-card">') == 2
     assert "<h3>Windows</h3>" in html
-    assert "안정 버전 2.5.21" in html
+    assert "안정 버전 2.5.23" in html
     assert "Windows 10 이상 · 64비트" in html
     assert ">Windows용 다운로드<" in html
     assert "<h3>Android</h3>" in html

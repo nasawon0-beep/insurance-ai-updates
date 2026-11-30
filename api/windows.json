@@ -1,12 +1,12 @@
 {
-  "version": "2.5.21",
-  "pub_date": "2026-11-26T12:12:36Z",
-  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.21-windows/Insurance_AI_2.5.21_x64-setup.exe",
-  "fileName": "Insurance_AI_2.5.21_x64-setup.exe",
-  "fileSize": "203,382,323 bytes",
+  "version": "2.5.23",
+  "pub_date": "2026-11-30T11:32:50Z",
+  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.23-windows/Insurance_AI_2.5.23_x64-setup.exe",
+  "fileName": "Insurance_AI_2.5.23_x64-setup.exe",
+  "fileSize": "204,108,439 bytes",
   "checksum": {
-    "sha256": "95a0e6310b637c7885d11867e7088bd3525839f92e3adde8d84c243be7a2ee1a"
+    "sha256": "be77f06ec01c2a671e729f8b1d03b3878b513921301c786a93353bd6db08b89d"
   },
-  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE9kRGxkN2JnUE9Ud3BUS0Z1UEQyVkJNZGowSEo5ZitBZzJOcDV3Q041cWIzZ1dONjV3RS8rdFdveUIwUmdJZENEdVRwelU5dWxBTy95b2pMQW9vUXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjkxNzE0CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yMV94NjQtc2V0dXAuZXhlCjU4L014bENiRUVxR3FxMHRMazlrcVl0ams3Z1JTL3NVZFM2NVBuK29YZ1hCeHc2WStPR0gzaGVBREJ5NFFJeTFGbFBld2RGRnZXbTJtclpwRXhoN0FRPT0K",
-  "notes": "모아둠 2.5.21 · 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE5CdjIza0VOajMwbUhucDBkWlg3TXVZbEphS3YwZ0tIeXMzSG9peWdLRjlFZ04yQzVhZWRrVTJ3dkQyWWh6Q1c5VXh4cVRsKytJZzZrQjAvaVk3cUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDM4MDA2CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yM194NjQtc2V0dXAuZXhlClBPcDdKcG11UG8wcGVhOTNzTUs1dnBaNEFJdWVLY0Q1dHdud09WczJRaWxBeFVFTG9FdzlwNnVKcG5Kb2xub2RLRkp6N0xiSjdjSmNEMEE5SDBocUFBPT0K",
+  "notes": "모아둠 2.5.23 · 메리츠·KB 보장분석 원본의 가입금액, 보험사 권장액과 근거 쪽을 확인할 수 있습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
 }
