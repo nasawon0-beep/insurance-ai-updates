@@ -1,12 +1,12 @@
 {
-  "version": "2.5.26",
-  "pub_date": "2026-12-01T03:37:30Z",
-  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.26-windows/Insurance_AI_2.5.26_x64-setup.exe",
-  "fileName": "Insurance_AI_2.5.26_x64-setup.exe",
-  "fileSize": "204,068,336 bytes",
+  "version": "2.5.27",
+  "pub_date": "2026-12-01T09:20:17Z",
+  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.27-windows/Insurance_AI_2.5.27_x64-setup.exe",
+  "fileName": "Insurance_AI_2.5.27_x64-setup.exe",
+  "fileSize": "204,120,525 bytes",
   "checksum": {
-    "sha256": "a8d9c37aa8055675fa146f9f4559c594ea1c61a36659593d4e137eed99665b32"
+    "sha256": "4981a2eb16523b80fb2ed99568a8472659e837aa3265849f23848e7c22597d43"
   },
-  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE9DRFJ1bVd2NDkrTDNFQ3hPNXl0NERwSGowOXRYMlV3T2NTTE93Z0RYNU5qYURDd1pnb3E4Q3FHMHBTeU1IYVd2dERXVGVNTmVWZTd1bFcrQ2JocEF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDk2MDQzCWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yNl94NjQtc2V0dXAuZXhlCkdvZEdFOE9VVmllTGloL3M3b09CNkFKTTNmeTJURG9wNWNVTW0wMndub3ZnQ0pEazFwQmhQZXNtcnU3TjBJdFBPSGJaRHpkQ2xSeVZ4WVB1OVRWRURnPT0K",
-  "notes": "모아둠 2.5.26 · 기본정보·계약현황·보장분석·상담이력·약관질문·변경이력을 고객 화면 상단에서 바로 엽니다. 가입제안서는 내 계약의 제안으로 관리하며, 가입확정 후 선택한 담보를 반영합니다. 보장분석서 고객명은 본문과 파일명의 일치 여부를 확인하고, 모호한 경우 저장 전에 이름을 입력합니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEJuRC9TU0FHTDA3NHlGZHM0NTZOUGpLMXRUdUFuQk5QVlhrUzRkbTUxYS9uM1hFa3Z6NXdoTWYwbExJMnBwZTFMUFBXeUZVNWJuSThiZ3FWeXdmSWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTE2MjIwCWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yN194NjQtc2V0dXAuZXhlCjNPbzhJV3JJSWxTeHVQblFpa09mbGhQYVZmTFJQaklPUUs1UHQ4TDVhVThQQTMxRzZqNU1Hd1cxcWoyZ3NDRUtzamIzRStsRytNUHhIZGlWcmlnVkF3PT0K",
+  "notes": "모아둠 2.5.27 · 설정·진단에서 현재 설치 버전을 확인할 수 있습니다. 업데이트가 있으면 새 버전 번호와 변경 내용도 함께 표시합니다. 고객의 가입 담보 원장에서 반복되는 가입확정 표시를 줄이고 회사 담보명과 가입금액을 읽기 쉽게 정리했습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
 }
