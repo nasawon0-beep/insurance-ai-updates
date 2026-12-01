@@ -42,6 +42,7 @@
           const item=element('article',undefined,'billing-record');
           item.append(element('strong',r.email||'탈퇴한 계정'),element('p',(REQUEST[r.status]||'확인 필요')+' · '+C.kst(r.created_at)),
             element('p',REASON[r.reason]||'문의'),element('p','결제 '+amount(r.amount)+' · 환불 '+amount(r.refunded_amount)),element('p',r.order_id,'billing-order'));
+          if(r.runtime_supported&&window.MOADOOM_BILLING_LIVE?.enabled===true)item.append(button('환불 검토·실행',()=>operatorRefund(item,r)));
           content.append(item);
         }
         return;
@@ -104,6 +105,25 @@
       const submit=element('button','환불 요청 접수');submit.type='submit';box.append(submit,button('닫기',()=>paint(latest)));
       box.addEventListener('submit',ev=>{ev.preventDefault();mutate('moadoom_request_billing_refund',{payment:p.id,reason_code:select.value},'환불 요청을 접수했습니다. 담당자가 확인 후 안내합니다.');});
       item.replaceChildren(box);select.focus();
+    }
+    function operatorRefund(item,r){
+      if(busy||!admin)return;
+      const form=element('form',undefined,'billing-confirm');const label=element('label','확인한 환불 금액 (원)');const input=element('input');
+      input.type='number';input.min='1';input.max=String(r.amount-r.refunded_amount);input.step='1';input.required=true;input.setAttribute('aria-label','확인한 환불 금액');label.append(input);
+      form.append(element('p','결제일·이용내역·환불 기준을 검토한 뒤 금액을 입력하세요. 현재 이용기간을 환불하면 해당 유료 이용기간이 종료되고 다음 결제가 중단됩니다. 무료·별도 지급 이용권은 유지됩니다.'),label);
+      const review=element('button','금액 확인');review.type='submit';form.append(review,button('닫기',()=>paint(latest)));
+      form.addEventListener('submit',ev=>{ev.preventDefault();const value=Number(input.value);if(!Number.isInteger(value)||value<1||value>r.amount-r.refunded_amount)return;
+        form.replaceChildren(element('p',r.order_id+' 주문에서 '+amount(value)+'을 토스를 통해 실제 환불합니다.'),button('실제 환불 실행',async()=>{
+          if(busy)return;const id=userId,ticket=version;busy=true;refresh.disabled=true;form.querySelectorAll('button').forEach(b=>b.disabled=true);status.textContent='토스의 환불 결과를 확인하고 있습니다.';
+          try{
+            await sessionCheck(id);const session=(await C.sb().auth.getSession()).data.session;
+            const res=await fetch('https://fhdushntttxbfwkxylhz.supabase.co/functions/v1/moadoom-billing',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:window.MOADOOM_CENTRAL.publishableKey},body:JSON.stringify({action:'refund',expectedMode:'live',paymentId:r.payment_id,requestId:r.id,amount:value})});
+            const result=await res.json();if(!res.ok)throw Error('refund result pending');await sessionCheck(id);if(ticket!==version)return;
+            paint(await rpc('moadoom_admin_billing_refunds',undefined,id));status.textContent=result.refundResult?.refunded?'토스에서 확인한 환불을 반영했습니다.':'처리 결과 확인 중입니다. 새 금액으로 다시 요청하지 말고 상태를 새로고침해 주세요.';
+          }catch(e){if(ticket===version){content.replaceChildren();status.textContent=errorText(e);}}
+          finally{if(ticket===version){busy=false;refresh.disabled=false;}}
+        }),button('금액 다시 입력',()=>operatorRefund(item,r)));
+      });item.replaceChildren(form);input.focus();
     }
     return {load,reset};
   }
