@@ -3,6 +3,8 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const cfg = window.MOADOOM_BILLING || {};
+  // Public review only opens the provider's test card form; handled separately.
+  if (cfg.mode === 'review') return;
   const params = new URLSearchParams(location.search);
   const callback = {state: params.get('state'), authKey: params.get('authKey'), customerKey: params.get('customerKey'), code: params.get('code')};
   // Strip one-time keys before loading any third-party SDK or following links.

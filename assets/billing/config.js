@@ -1,2 +1,6 @@
-// 공개사이트에서는 결제 기능을 열지 않는다. 검수 서버가 로컬에서만 이 설정을 대체한다.
-window.MOADOOM_BILLING = Object.freeze({mode: "preview", apiBase: ""});
+// 플로우원 bill_gnasa3vnd의 공개 가능한 테스트 클라이언트 키. 실제 청구 API는 연결하지 않는다.
+window.MOADOOM_BILLING = Object.freeze({
+  mode: "review",
+  clientKey: "test_ck_c19BnCGseTTjcbtrE363ltsaCDipBxgrCX",
+  apiBase: ""
+});
