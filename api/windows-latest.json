@@ -1,11 +1,11 @@
 {
-  "version": "v2.5.25",
-  "notes": "모아둠 2.5.25 · 한글 보장금액과 표의 단위를 함께 읽고, 확인이 필요한 금액은 원본 쪽에서 대조할 수 있습니다. 고객 전환 시 이전 분석을 지우고, 일괄 저장 되돌리기의 일시 오류 후 재시도를 지원합니다. 신규 고객 등록 로그와 내보내기 안내를 개선했습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
-  "pub_date": "2026-11-30T16:46:42Z",
+  "version": "v2.5.26",
+  "notes": "모아둠 2.5.26 · 기본정보·계약현황·보장분석·상담이력·약관질문·변경이력을 고객 화면 상단에서 바로 엽니다. 가입제안서는 내 계약의 제안으로 관리하며, 가입확정 후 선택한 담보를 반영합니다. 보장분석서 고객명은 본문과 파일명의 일치 여부를 확인하고, 모호한 경우 저장 전에 이름을 입력합니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
+  "pub_date": "2026-12-01T03:37:30Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.25-windows/Insurance_AI_2.5.25_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE5yVVVoblo1U3VYaXc0aENQM2F1ZEhMWUZhMUNjM2o5TTBhREk1OFk2eXZmOURPU1E2alJLQ0RJd29hZkhxRnVBZmZwWHNoci9FQVZORnVYMkprTlFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDU2OTc5CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yNV94NjQtc2V0dXAuZXhlCmFwZ3RERVNZUE8xNFpXT3VtYlN2RWpPWGJ1TmNBczF6bnRmVDhXK0FhZXJ4VnFiMldWMHE1SEMwTXpsVElMUFRYU05ZdHBaVkxQQ1FOb0FFNWpncUJRPT0K"
+      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.26-windows/Insurance_AI_2.5.26_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbE9DRFJ1bVd2NDkrTDNFQ3hPNXl0NERwSGowOXRYMlV3T2NTTE93Z0RYNU5qYURDd1pnb3E4Q3FHMHBTeU1IYVd2dERXVGVNTmVWZTd1bFcrQ2JocEF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDk2MDQzCWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yNl94NjQtc2V0dXAuZXhlCkdvZEdFOE9VVmllTGloL3M3b09CNkFKTTNmeTJURG9wNWNVTW0wMndub3ZnQ0pEazFwQmhQZXNtcnU3TjBJdFBPSGJaRHpkQ2xSeVZ4WVB1OVRWRURnPT0K"
     }
   }
 }
