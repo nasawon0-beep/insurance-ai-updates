@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>구독 주문 미리보기 | 모아둠</title><link rel="icon" href="../assets/brand/moadoom-mark-m.svg"><link rel="stylesheet" href="../assets/billing/billing.css"></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>구독 주문 미리보기 | 모아둠</title><link rel="icon" href="../assets/brand/moadoom-mark-m.svg"><link rel="stylesheet" href="../assets/billing/billing.css"><link rel="stylesheet" href="../assets/business-footer.css"></head>
 <body>
 <header><div class="in"><a class="home" href="../">모아둠</a><nav aria-label="주요 메뉴"><a href="./">구독 안내</a><a href="../account/">마이페이지</a></nav></div></header>
 <main class="checkout-main">
@@ -11,6 +11,14 @@
 <form id="billingForm"><div id="testConsent" hidden><p class="test-label">검수용 테스트 · 실제 청구 없음</p><label class="consent"><input id="billingConsent" type="checkbox"><span>위 구독 조건을 확인했습니다. 실제 과금 없이 5,990원 테스트 결제를 검수합니다. 정기청구는 예약되지 않고 실제 이용권도 바뀌지 않습니다.</span></label><p class="muted">토스 테스트 창에는 검수용 가상 카드 정보만 입력하세요.</p></div><button class="primary full-width" id="billingSubmit" type="submit" disabled>결제 준비 중</button></form><p class="msg" role="status" aria-live="polite" id="billingMessage"></p><p class="fine-print" id="checkoutHelp">결제가 열리면 계정 확인과 별도 동의를 거쳐 신청할 수 있습니다.</p></section>
 </div>
 <section class="card" id="billingResult" hidden aria-labelledby="resultTitle"><h2 id="resultTitle" tabindex="-1">테스트 결과</h2><p id="resultText"></p><dl><dt>주문번호</dt><dd id="resultOrder"></dd><dt>테스트 금액</dt><dd>5,990원</dd><dt>다음 청구</dt><dd>없음 · 테스트 자동갱신 예약 없음</dd></dl><button type="button" id="testRefund" hidden>테스트 결제 전액 취소</button><p class="msg" role="status" id="refundMessage"></p><p class="muted">테스트 결제는 실제 카드대금이나 모아둠 이용권에 영향을 주지 않습니다.</p></section>
-</main><footer class="billing-footer"><a href="mailto:nasawon0@gmail.com">구독·해지·환불 문의: nasawon0@gmail.com</a><p>플로우원 · 대표 나상원 · 사업자등록번호 392-40-01414</p></footer>
+</main><footer class="merchant-footer" aria-label="사업자 및 고객센터 정보">
+<a class="merchant-brand" href="../"><img src="../assets/brand/moadoom-mark-m.svg" width="28" height="28" alt="">모아둠</a>
+<nav aria-label="하단 메뉴"><a href="../guide/">사용 설명서</a><a href="../account/">마이페이지</a><a href="../subscription/">구독 안내</a><a href="../terms/">이용약관</a><a href="../privacy/">개인정보 처리방침</a><a href="https://github.com/nasawon0-beep/insurance-ai/releases">릴리스 노트</a></nav>
+<dl class="merchant-details">
+<div><dt>상호명</dt><dd>플로우원</dd></div><div><dt>대표자</dt><dd>나상원</dd></div><div><dt>사업자등록번호</dt><dd>392-40-01414</dd></div>
+<div><dt>통신판매업 신고번호</dt><dd>제2026-광주광산-0944호</dd></div>
+<div class="merchant-address"><dt>사업장 주소</dt><dd>전남광주통합특별시 광산구 신창로35번길 54, 1304동 705호 (신가동, 신창7차부영사랑으로)</dd></div>
+<div><dt>대표전화</dt><dd><a href="tel:01080193859">010-8019-3859</a></dd></div><div><dt>고객센터</dt><dd><a href="mailto:nasawon0@gmail.com">nasawon0@gmail.com</a></dd></div>
+</dl><p class="merchant-copyright">© 2026 플로우원 · 모아둠</p></footer>
 <script src="../assets/billing/config.js"></script><script src="../assets/billing/checkout.js"></script>
 </body></html>
