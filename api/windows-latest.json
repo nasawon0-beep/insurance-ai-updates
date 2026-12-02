@@ -1,11 +1,11 @@
 {
-  "version": "v2.5.27",
-  "notes": "모아둠 2.5.27 · 설정·진단에서 현재 설치 버전을 확인할 수 있습니다. 업데이트가 있으면 새 버전 번호와 변경 내용도 함께 표시합니다. 고객의 가입 담보 원장에서 반복되는 가입확정 표시를 줄이고 회사 담보명과 가입금액을 읽기 쉽게 정리했습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
-  "pub_date": "2026-12-01T09:20:17Z",
+  "version": "v2.5.28",
+  "notes": "모아둠 2.5.28 · Android 빌드 20과 연결하면 휴대폰에서 PC 고객 기본정보와 등록월을 확인할 수 있습니다. 주민등록번호는 PC 연결과 휴대폰 재인증 후 한 고객씩 조회합니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
+  "pub_date": "2026-12-02T02:42:51Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.27-windows/Insurance_AI_2.5.27_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEJuRC9TU0FHTDA3NHlGZHM0NTZOUGpLMXRUdUFuQk5QVlhrUzRkbTUxYS9uM1hFa3Z6NXdoTWYwbExJMnBwZTFMUFBXeUZVNWJuSThiZ3FWeXdmSWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTE2MjIwCWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yN194NjQtc2V0dXAuZXhlCjNPbzhJV3JJSWxTeHVQblFpa09mbGhQYVZmTFJQaklPUUs1UHQ4TDVhVThQQTMxRzZqNU1Hd1cxcWoyZ3NDRUtzamIzRStsRytNUHhIZGlWcmlnVkF3PT0K"
+      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.28-windows/Insurance_AI_2.5.28_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbFBIZmJZYU5kRG9NK3F0MGoxcUVNS3RqRUxYVWRrUEl6RnlRUTZGNDRpdk1nR1ZFOTJRQUJQRTYxYXRMRlBMK0REM3RUb3lTZ0dVRmxObkZVTEx0WHdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc5MTU2CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yOF94NjQtc2V0dXAuZXhlCjRMMThuM2pxSUh4bGRzYUxkcmgvRVRrNWRNTTJkR3pQNFJsVCtRa1dnZzNMcFBwWStsSUx6STIyK2RWL01Ba0hhbENkK3BIYXJxT0hNZnhJdmZrK0NRPT0K"
     }
   }
 }
