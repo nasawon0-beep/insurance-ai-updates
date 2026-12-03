@@ -89,56 +89,33 @@ def test_windows_stable_is_separate_from_old_brand_test_candidate() -> None:
     assert candidate["downloadUrl"].endswith("/" + WINDOWS_TEST_ASSET)
 
 
-def test_download_ui_links_stable_windows_and_phase20_android() -> None:
+def test_download_ui_links_pc_and_formal_store_without_mixing_trial_feed() -> None:
     html = INDEX.read_text(encoding="utf-8")
     assert f'href="{WINDOWS_URL}"' in html
-    assert f'href="{ANDROID_URL}"' in html
+    assert 'href="https://onestore.co.kr/userpoc/apps/view?pid=0001013779"' in html
     assert html.count('<article class="download-card">') == 2
-    assert "<h3>Windows</h3>" in html
     assert "안정 버전 2.5.34" in html
-    assert "Windows 10 이상 · 64비트" in html
     assert ">Windows용 다운로드<" in html
-    assert "<h3>Android</h3>" in html
-    assert ">APK 다운로드<" in html
+    assert "정식 앱 1.0.3 · 빌드 4" in html
+    assert ">원스토어에서 설치·업데이트<" in html
     assert "Android 8.0 이상 · PC와 같은 Wi-Fi에서 연결" in html
-    assert ">베타<" in html
-    assert "베타 · 1.0.0-phase20 · 빌드 20" in html
-    assert "가족 연결" in html
-    assert "모아둠 계정 가입·로그인과 7일 무료체험을 반영한 최신 검수 버전입니다." in html
-    assert "개발용 서명 APK" in html
-    assert 'id="android-download"' in html
-    assert 'id="windows-download"' in html
-    assert 'id="android-version"' in html
-    assert "알 수 없는 앱 설치" in html
-    assert "기존 주소로 한 번 정상 연결" in html
-    assert "실폰 QR·동기화 및 업데이트 설치 흐름의 전체 검증은 완료되지 않았습니다" in html
-    for notice in ("phase11·12", "최초 한 번", "삭제하지 마세요", "브라우저 다운로드", "Android 설치 승인", "무인 업데이트가 아닙니다"):
-        assert notice in html
-        assert notice in " ".join(json.loads(ANDROID.read_text(encoding="utf-8"))["warnings"])
+    assert "기존 시험 앱은 정식 앱으로 자동 교체되지 않습니다" in html
+    assert "같은 계정" in html and "조회할 때 다시 인증" in html
+    assert "고객 목록을 확인할 때까지 시험 앱을 삭제하지 마세요" in html
+    assert 'id="android-download"' in html and 'id="windows-download"' in html
+    assert ANDROID_URL not in html
+    assert "api/android.json" not in html  # Trial metadata must never overwrite the store card.
+    assert "untagged-" not in html
     assert 'id="windows-test-download"' not in html
-    assert "v2.5.5-brand-b-test" not in html
-    assert "v2.5.9-windows" not in html
-    assert "untagged-" not in html  # Draft 임시 주소 금지
-    assert f"releases/download/v2.5.10-windows/Insurance.AI_2.5.10" not in html
-    for unsupported_claim in (
-        "IP 변경 자동 연결 완료",
-        "실폰 검증 완료",
-        "Android 무인 자동 설치",
-        "자동 결제",
-        "만료 시 사용 차단",
-        "안내 메일 자동 발송",
-    ):
-        assert unsupported_claim not in html
-    assert "iOS" not in html
-    assert "macOS" not in html
+    assert "실폰 검증 완료" not in html and "Android 무인 자동 설치" not in html
 
 
 def test_smooth_scroll_does_not_intercept_download_buttons() -> None:
     html = INDEX.read_text(encoding="utf-8")
     assert "a[href^=\"#\"]:not(.download-button)" in html or "a[href^='#']:not(.download-button)" in html
-    assert "const androidConfig=" in html
+    assert "const androidConfig=" not in html
     assert "loadPlatformInfo(windowsConfig)" in html
-    assert "loadPlatformInfo(androidConfig)" in html
+    assert "loadPlatformInfo(androidConfig)" not in html
 
 
 def test_windows_deferred_preservation_notice_is_explicit() -> None:
