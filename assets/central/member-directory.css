@@ -1,0 +1,10 @@
+#directoryTitle {margin-bottom:12px}
+.directory-scroll {overflow-x:auto;margin-top:16px}
+.directory {min-width:570px;text-align:left}
+.directory :is(th,td) {padding:9px 10px;vertical-align:middle}
+.directory td {overflow-wrap:anywhere}
+.directory td:first-child button {font:inherit;color:var(--teal-dark);background:transparent;border:0;text-decoration:underline;text-underline-offset:3px}
+.directory tr:has([aria-current]) {background:var(--mint-soft)}
+.directory-pages {display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:12px}
+#detailBody dd, #dEmail {overflow-wrap:anywhere}
+#console .grid > * {min-width:0}

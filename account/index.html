@@ -69,7 +69,7 @@
       <summary>내 회원 정보 수정·삭제</summary>
       <form id="profileForm">
         <div id="accountProfile"></div>
-        <div class="row"><button class="primary" type="submit" id="profileSave">선택정보 저장</button><button type="button" id="profileDelete">선택정보 삭제·동의 철회</button></div>
+        <div class="row"><button class="primary" type="submit" id="profileSave">회원정보 저장</button><button type="button" id="profileDelete">선택정보 삭제·동의 철회</button></div>
       </form>
       <p class="msg" id="profileMsg" role="status"></p>
     </details>
@@ -91,7 +91,7 @@
 </main>
 <script src="../assets/central/config.js"></script>
 <script src="../assets/central/central.js"></script>
-<script src="../assets/central/member-profile.js"></script>
+<script src="../assets/central/member-profile.js?v=20261203-profile"></script>
 <script src="../assets/central/billing-management.js?v=20261203a"></script>
 <script>
 (function () {
@@ -99,8 +99,8 @@
   const $ = (id) => document.getElementById(id);
   const billing = window.MoadoomBillingManagement.mount($("billingManagement"), C);
   let mode = "login", renderVersion = 0;
-  const signupProfile = window.MoadoomMemberProfile.mount($("signupProfile"), "signup");
-  const accountProfile = window.MoadoomMemberProfile.mount($("accountProfile"), "profile");
+  const signupProfile = window.MoadoomMemberProfile.mount($("signupProfile"), "signup", true);
+  let accountProfile = window.MoadoomMemberProfile.mount($("accountProfile"), "profile", false);
   signupProfile.enabled(false);
   if (!C.configured()) { $("notReady").hidden = false; $("authCard").hidden = false; C.lockAll(); return; }
   const confirmedFromLink = /type=(signup|email)/.test(location.hash);
@@ -139,7 +139,12 @@
     if (!session) { billing.reset(); $("authCard").hidden = false; $("meCard").hidden = true; $("who").textContent = ""; $("signupClosed").hidden = signupOpen; accountProfile.fill(null); $("profileDetails").open = false; C.setMsg($("profileMsg"), ""); return; }
     $("authCard").hidden = true; $("meCard").hidden = false; $("signupClosed").hidden = true;
     $("meEmail").textContent = session.user.email;
-    accountProfile.fill(session.user.user_metadata?.moadoom_profile);
+    const metadata = session.user.user_metadata || {};
+    const requiredBasic = Boolean(metadata.moadoom_basic_notice_version);
+    if (accountProfile.requiredBasic !== requiredBasic) {
+      accountProfile = window.MoadoomMemberProfile.mount($("accountProfile"), "profile", requiredBasic);
+    }
+    accountProfile.fill(metadata.moadoom_profile);
     $("who").textContent = session.user.email;
     billing.load(session.user.id);
     if (confirmedFromLink) C.setMsg($("meMsg"), "이메일 확인이 끝나 무료체험이 시작되었습니다. 모아둠 PC 앱에서 같은 이메일로 로그인하세요.", "ok");
@@ -181,11 +186,12 @@
         if (!$("termsAccepted").checked) throw new Error("이용약관을 확인하고 동의해 주세요.");
         const profile = signupProfile.read();
         const options = { emailRedirectTo: location.origin + location.pathname };
-        options.data = { ...(profile ? signupProfile.metadata(profile) : {}), moadoom_terms_version: "2026-11-28", moadoom_privacy_notice_version: "2026-11-28" };
+        options.data = { ...signupProfile.metadata(profile), moadoom_terms_version: "2026-11-28", moadoom_privacy_notice_version: "2026-12-03-profile" };
         const { data, error } = await C.sb().auth.signUp({ email, password, options });
         if (error) throw error;
         $("pw").value = "";
         signupProfile.fill(null);
+        $("termsAccepted").checked = false;
         if (!data.session) {
           C.setMsg($("authMsg"), "확인 메일을 보냈습니다. 메일의 링크를 누르면 가입이 끝납니다. 메일이 없으면 스팸함을 확인하세요.", "ok");
           return;
@@ -206,11 +212,11 @@
     $("profileSave").disabled = true;
     $("profileDelete").disabled = true;
     try {
-      const profile = remove ? null : accountProfile.read();
+      const profile = remove ? accountProfile.withoutOptional() : accountProfile.read();
       const { error } = await C.sb().auth.updateUser({ data: accountProfile.metadata(profile) });
       if (error) throw error;
       accountProfile.fill(profile);
-      C.setMsg($("profileMsg"), remove ? "계정의 선택정보를 삭제하고 동의를 철회했습니다. 이메일 계정과 이용권은 유지됩니다." : "선택정보를 저장했습니다.", "ok");
+      C.setMsg($("profileMsg"), remove ? "선택정보를 삭제하고 동의를 철회했습니다." : "회원정보를 저장했습니다.", "ok");
     } catch (e) { C.setMsg($("profileMsg"), C.ko(e), "err"); }
     finally { $("profileSave").disabled = false; $("profileDelete").disabled = false; }
   }

@@ -6,6 +6,7 @@
 <title>모아둠 회원 이용 관리</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/central/central.css">
+<link rel="stylesheet" href="../assets/central/member-directory.css">
 </head>
 <body>
 <header><div class="in"><a class="home" href="../">모아둠</a><span>· 회원 이용 관리</span><span class="who" id="who"></span>
@@ -31,17 +32,20 @@
   </section>
 
   <section class="card" id="billingRefundsCard" hidden><h2>환불 요청</h2><p class="muted">접수된 요청을 확인합니다. 실제 환불은 토스 처리 결과를 확인한 뒤 완료로 안내해야 합니다.</p><div id="billingRefunds"></div></section>
-  <div class="grid" id="console" hidden>
-    <div>
-      <section class="card">
-        <h2>회원 검색</h2>
+  <div id="console" hidden>
+      <section class="card" aria-labelledby="directoryTitle">
+        <h1 id="directoryTitle">회원 목록</h1>
         <form id="searchForm" class="row">
-          <input id="q" placeholder="이메일 일부">
+          <input id="q" type="search" aria-label="회원 검색" placeholder="이름, 소속 회사 또는 이메일">
           <button type="submit">검색</button>
         </form>
-        <ul class="users" id="users"></ul>
-        <div class="msg" id="searchMsg"></div>
+        <div class="directory-scroll" tabindex="0" aria-label="회원 목록 표">
+          <table class="directory"><thead><tr><th scope="col">이름 · 상세 보기</th><th scope="col">소속 회사</th><th scope="col">이메일</th><th scope="col">이용 상태</th><th scope="col">가입일</th></tr></thead><tbody id="users"></tbody></table>
+        </div>
+        <div class="directory-pages"><button id="prevPage" type="button" disabled>이전</button><span id="pageNumber"></span><button id="nextPage" type="button" disabled>다음</button></div>
+        <div class="msg" id="searchMsg" role="status"></div>
       </section>
+    <div class="grid"><div>
       <section class="card">
         <h2>만료 전 안내 메일</h2>
         <p class="muted">무료체험·기간 이용 종료 며칠 전에 안내할지 정합니다. 기본 제안: 3일 전, 1일 전.</p>
@@ -55,9 +59,14 @@
     </div>
 
     <section class="card">
-      <p class="muted" id="emptyDetail">왼쪽에서 회원을 선택하세요.</p>
+      <p class="muted" id="emptyDetail" role="status">목록에서 이름을 선택하면 회원 상세정보가 열립니다.</p>
       <div id="detailBody" hidden>
         <h2 id="dEmail"></h2>
+        <h3>기본정보</h3>
+        <dl><dt>이름</dt><dd id="dName"></dd><dt>생년월일</dt><dd id="dBirthdate"></dd><dt>성별</dt><dd id="dGender"></dd><dt>소속 회사</dt><dd id="dCompany"></dd></dl>
+        <h3>추가정보</h3>
+        <dl><dt>지점</dt><dd id="dBranch"></dd><dt>직책</dt><dd id="dJob"></dd><dt>활동지역</dt><dd id="dRegion"></dd></dl>
+        <h3>계정과 이용권</h3>
         <dl>
           <dt>이용 상태</dt><dd id="dStatus"></dd>
           <dt>이용 형태</dt><dd id="dKind"></dd>
@@ -121,6 +130,7 @@
         </table>
       </div>
     </section>
+    </div>
   </div>
 </main>
 <script src="../assets/central/config.js"></script>
@@ -137,6 +147,7 @@
   const MAIL_STATUS = { queued: "발송 대기", sending: "발송 중", sent: "발송됨", failed: "발송 실패" };
   let selected = null;
   let myRole = null;
+  let pageNumber = 0, activeQuery = "", searchVersion = 0, detailVersion = 0;
   if (!C.configured()) { $("notReady").hidden = false; $("loginCard").hidden = false; C.lockAll(); return; }
 
   function badge(sub, role) {
@@ -159,6 +170,12 @@
     return data;
   }
   function showLogin(msg) {
+    myRole = null;
+    ++searchVersion;
+    clearDetail();
+    $("users").replaceChildren();
+    $("q").value = activeQuery = "";
+    pageNumber = 0;
     billingRefunds.reset(); $("billingRefundsCard").hidden = true;
     $("loginCard").hidden = false; $("console").hidden = true; $("logoutBtn").hidden = true; $("who").textContent = "";
     if (msg) C.setMsg($("loginMsg"), msg, "err");
@@ -184,28 +201,65 @@
       showLogin(C.ko(e));
     }
   }
-  async function search() {
-    C.setMsg($("searchMsg"), "");
+  function clearDetail() {
+    ++detailVersion;
+    selected = null;
+    $("detailBody").hidden = true;
+    $("emptyDetail").hidden = false;
+    $("emptyDetail").textContent = "목록에서 이름을 선택하면 회원 상세정보가 열립니다.";
+    $("reason").value = "";
+    $("users").querySelector('[aria-current]')?.removeAttribute("aria-current");
+  }
+  async function search(page = 0, query = activeQuery) {
+    const ticket = ++searchVersion;
+    clearDetail();
+    $("users").replaceChildren();
+    $("prevPage").disabled = $("nextPage").disabled = true;
+    $("pageNumber").textContent = "";
+    C.setMsg($("searchMsg"), "회원 목록을 불러오는 중입니다.");
     try {
-      const rows = await rpc("moadoom_admin_search_members", { q: $("q").value });
-      const ul = $("users"); ul.replaceChildren();
-      rows.forEach((u) => {
-        const li = document.createElement("li");
-        const name = document.createElement("span"); name.textContent = u.email + (u.email_confirmed ? "" : " (미확인)");
-        li.append(name, badge(u.subscription, u.role));
-        if (u.user_id === selected) li.className = "sel";
-        li.onclick = () => select(u.user_id);
-        ul.append(li);
+      const rows = await rpc("moadoom_admin_member_directory", { q: query, page_number: page });
+      if (ticket !== searchVersion) return;
+      activeQuery = query;
+      pageNumber = page;
+      rows.slice(0, 25).forEach((u) => {
+        const tr = document.createElement("tr"), name = document.createElement("button");
+        name.type = "button";
+        name.textContent = u.member_name || "미입력";
+        name.setAttribute("aria-label", (u.member_name || u.email) + " 상세 보기");
+        name.onclick = () => select(u.user_id, name);
+        tr.insertCell().append(name);
+        cell(tr, u.company || "미입력");
+        cell(tr, u.email + (u.email_confirmed ? "" : " (미확인)"));
+        tr.insertCell().append(badge(u.subscription, u.role));
+        cell(tr, C.kst(u.created_at));
+        $("users").append(tr);
       });
-      if (!rows.length) C.setMsg($("searchMsg"), "검색 결과가 없습니다.");
-    } catch (e) { C.setMsg($("searchMsg"), C.ko(e), "err"); }
+      $("prevPage").disabled = page === 0;
+      $("nextPage").disabled = rows.length <= 25;
+      $("pageNumber").textContent = (page + 1) + "페이지";
+      C.setMsg($("searchMsg"), rows.length ? "" : "검색 결과가 없습니다.");
+    } catch (e) { if (ticket === searchVersion) C.setMsg($("searchMsg"), C.ko(e), "err"); }
   }
   function cell(tr, t) { const td = document.createElement("td"); td.textContent = t; tr.append(td); }
-  async function select(id) {
-    selected = id;
+  async function select(id, button) {
+    clearDetail();
+    const ticket = detailVersion;
+    if (button) button.setAttribute("aria-current","true");
+    $("emptyDetail").textContent = "회원 상세정보를 불러오는 중입니다.";
     C.setMsg($("actMsg"), "");
     try {
-      const d = await rpc("moadoom_admin_member_detail", { target: id });
+      const d = await rpc("moadoom_admin_member_profile_detail", { target: id });
+      if (ticket !== detailVersion) return;
+      selected = id;
+      const p = d.profile || {};
+      $("dName").textContent = p.name || "미입력";
+      $("dBirthdate").textContent = p.birthdate || "미입력";
+      $("dGender").textContent = ({female:"여성",male:"남성",other:"기타"})[p.gender] || "미입력";
+      $("dCompany").textContent = p.company || "미입력";
+      $("dBranch").textContent = p.branch || "미입력";
+      $("dJob").textContent = p.job_title || "미입력";
+      $("dRegion").textContent = p.work_region || "미입력";
       const s = d.subscription;
       $("emptyDetail").hidden = true; $("detailBody").hidden = false;
       $("dEmail").textContent = d.email;
@@ -232,18 +286,23 @@
         (m ? [C.kst(m.created_at), MAIL_KIND[m.kind] || m.kind, (MAIL_STATUS[m.status] || m.status) + (m.last_error ? ` (${m.last_error})` : ""), String(m.attempts), m.sent_at ? C.kst(m.sent_at) : "—"] : ["기록 없음", "", "", "", ""]).forEach((t) => cell(tr, t));
         mb.append(tr);
       });
-      search();
-    } catch (e) { C.setMsg($("actMsg"), C.ko(e), "err"); }
+      if (button) $("dEmail").scrollIntoView({block:"nearest"});
+    } catch (e) { if (ticket === detailVersion) $("emptyDetail").textContent = C.ko(e); }
   }
   async function act(action, extra, confirmText) {
     if (!selected) return;
     if (confirmText && !confirm(confirmText)) return;
+    const target = selected;
+    const ticket = detailVersion;
     try {
       await rpc("moadoom_admin_change_subscription", Object.assign({
-        target: selected, action, ends_on: null, days: null, reason: $("reason").value,
+        target, action, ends_on: null, days: null, reason: $("reason").value,
       }, extra));
-      $("reason").value = "";
-      await select(selected);
+      if (ticket !== detailVersion) return;
+      const current = $("users").querySelector('[aria-current]');
+      await select(target, current);
+      if (selected !== target) return;
+      if (current) current.closest("tr").cells[3].replaceChildren($("dStatus").firstElementChild.cloneNode(true));
       C.setMsg($("actMsg"), "반영했습니다. 회원의 사이트·PC 앱은 다음 확인 때 새 상태를 받습니다.", "ok");
     } catch (e) { C.setMsg($("actMsg"), C.ko(e), "err"); }
   }
@@ -263,7 +322,9 @@
       await enter();
     } catch (e) { C.setMsg($("loginMsg"), C.ko(e), "err"); }
   };
-  $("searchForm").onsubmit = (ev) => { ev.preventDefault(); search(); };
+  $("searchForm").onsubmit = (ev) => { ev.preventDefault(); search(0, $("q").value.trim()); };
+  $("prevPage").onclick = () => search(pageNumber - 1);
+  $("nextPage").onclick = () => search(pageNumber + 1);
   $("trialBtn").onclick = () => act("trial", { days: Number($("tDays").value) });
   $("termBtn").onclick = () => act("term", { ends_on: $("termEnd").value || null });
   $("lifetimeBtn").onclick = () => act("lifetime", {}, "이 회원에게 무기한 무료를 지정할까요? (관리자 권한은 주지 않습니다)");
