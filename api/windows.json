@@ -1,12 +1,13 @@
 {
-  "version": "2.5.33",
-  "pub_date": "2026-12-03T13:19:40Z",
-  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.33-windows/Insurance_AI_2.5.33_x64-setup.exe",
-  "fileName": "Insurance_AI_2.5.33_x64-setup.exe",
-  "fileSize": "204,143,149 bytes",
+  "version": "2.5.34",
+  "pub_date": null,
+  "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.34-windows/Insurance_AI_2.5.34_x64-setup.exe",
+  "fileName": "Insurance_AI_2.5.34_x64-setup.exe",
+  "fileSize": "204,144,860 bytes",
   "checksum": {
-    "sha256": "5dfe50d1f9875984160747d85d8c5e763c4e19f934b20ccdb91603f26fec273a"
+    "sha256": "a2c621deb65e71ce87dbf3213f272387b905856a5b5aaaf90ad5153aa86398a6"
   },
-  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEh4Z1hPVFEyajV0UEtZWmdOQ0NxUWxBR0VhdXd2czRwTlJWSStXR1FrSUFmUlZRRjVTRTNEcnpSWndKTlRWdjB0QnFNUTAzT2FGTHRtM2wwMjB1L3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzAzODE1CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zM194NjQtc2V0dXAuZXhlCkV5SG1WVGxHVXZEM1YySVZWU2YyVGVQbHpyVFJ5bmhKZStSOHpXeUM4emZGVlNHUlZwSGR5dG8rSUxmbU9mZkNvN0tuUTJ3bGIrT1B1anY0amFWbERRPT0K",
-  "notes": "모아둠 2.5.33 · PC 회원가입 버튼에서 모아둠 사이트를 엽니다. AI 문의에서 계약 건수·월 보험료·만기, 담보별 가입금액·부족액과 상담용 질문 예시를 확인할 수 있습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다."
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEZtK3RrYlpHSlZTeGNqTG03TE9RZHRGaTQ1aTdtNkc0NnZ2c1l1VHFWeU9Vb29JTXFoZzdOVDlPSXFnQnJiR2x0bGNqaGhPc2d1VEFKa3hOV0RZd0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzA5MDk4CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zNF94NjQtc2V0dXAuZXhlClFReHVrZW1CZVprYjVNRnNTbUZEOHhtN255ellOSWNWMVVNQW1OSnNoWlFvZkM4Y3I5YUVIQURRNldRNHJxSW0vMHA1UC9OZ3hHMFR5WHFVUTh2RUJBPT0K",
+  "notes": "모아둠 2.5.34 · PC 초기화 후 현재 자료를 보존하고 휴대폰을 다시 연결할 수 있습니다. 원스토어 정식 앱 1.0.2 이상과 PC에 같은 계정으로 로그인해 주세요. 기존 시험 앱은 별도 앱입니다. AI 문의 개선과 사이트 회원가입 연결을 포함합니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요.",
+  "release_status": "blocked-pending-public-readback-and-final-acceptance"
 }
