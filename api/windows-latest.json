@@ -1,11 +1,11 @@
 {
-  "version": "v2.5.28",
-  "notes": "모아둠 2.5.28 · Android 빌드 20과 연결하면 휴대폰에서 PC 고객 기본정보와 등록월을 확인할 수 있습니다. 주민등록번호는 PC 연결과 휴대폰 재인증 후 한 고객씩 조회합니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
-  "pub_date": "2026-12-02T02:42:51Z",
+  "version": "v2.5.30",
+  "notes": "모아둠 2.5.30 · AI 문의에서 동명이인을 선택하고 상품별 만기, 유지 계약 수, 월납 환산 보험료, 담보별 부족액을 확인할 수 있습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
+  "pub_date": "2026-12-03T03:50:32Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.28-windows/Insurance_AI_2.5.28_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbFBIZmJZYU5kRG9NK3F0MGoxcUVNS3RqRUxYVWRrUEl6RnlRUTZGNDRpdk1nR1ZFOTJRQUJQRTYxYXRMRlBMK0REM3RUb3lTZ0dVRmxObkZVTEx0WHdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc5MTU2CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4yOF94NjQtc2V0dXAuZXhlCjRMMThuM2pxSUh4bGRzYUxkcmgvRVRrNWRNTTJkR3pQNFJsVCtRa1dnZzNMcFBwWStsSUx6STIyK2RWL01Ba0hhbENkK3BIYXJxT0hNZnhJdmZrK0NRPT0K"
+      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.30-windows/Insurance_AI_2.5.30_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEZpaWdkUUVNMUowM2M1U043RnFXVXByMTVnSEVsNlE0WmhEVy9QZ2NWUkFFbTBCNTZHTk1LaFdVTGtnYTBQQXA4d2xxSGJHREgvcnlDYjFiVGlXT2dFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjY5NjI4CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zMF94NjQtc2V0dXAuZXhlCmdTY3ViR1E3MUdNa2hSQ3BVMWNGbWFnRzRSZUN6TlpoRExTa1UvRHRLa0J4RmU3ZzdRYXMzTjJGR3FvU2pWRThPTkx3OGx3OGU0ejkzbDhobEZBTkRnPT0K"
     }
   }
 }
