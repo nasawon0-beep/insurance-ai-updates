@@ -1,11 +1,11 @@
 {
-  "version": "v2.5.30",
-  "notes": "모아둠 2.5.30 · AI 문의에서 동명이인을 선택하고 상품별 만기, 유지 계약 수, 월납 환산 보험료, 담보별 부족액을 확인할 수 있습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
-  "pub_date": "2026-12-03T03:50:32Z",
+  "version": "v2.5.33",
+  "notes": "모아둠 2.5.33 · PC 회원가입 버튼에서 모아둠 사이트를 엽니다. AI 문의에서 계약 건수·월 보험료·만기, 담보별 가입금액·부족액과 상담용 질문 예시를 확인할 수 있습니다. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
+  "pub_date": "2026-12-03T13:19:40Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.30-windows/Insurance_AI_2.5.30_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEZpaWdkUUVNMUowM2M1U043RnFXVXByMTVnSEVsNlE0WmhEVy9QZ2NWUkFFbTBCNTZHTk1LaFdVTGtnYTBQQXA4d2xxSGJHREgvcnlDYjFiVGlXT2dFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjY5NjI4CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zMF94NjQtc2V0dXAuZXhlCmdTY3ViR1E3MUdNa2hSQ3BVMWNGbWFnRzRSZUN6TlpoRExTa1UvRHRLa0J4RmU3ZzdRYXMzTjJGR3FvU2pWRThPTkx3OGx3OGU0ejkzbDhobEZBTkRnPT0K"
+      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.33-windows/Insurance_AI_2.5.33_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEh4Z1hPVFEyajV0UEtZWmdOQ0NxUWxBR0VhdXd2czRwTlJWSStXR1FrSUFmUlZRRjVTRTNEcnpSWndKTlRWdjB0QnFNUTAzT2FGTHRtM2wwMjB1L3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzAzODE1CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zM194NjQtc2V0dXAuZXhlCkV5SG1WVGxHVXZEM1YySVZWU2YyVGVQbHpyVFJ5bmhKZStSOHpXeUM4emZGVlNHUlZwSGR5dG8rSUxmbU9mZkNvN0tuUTJ3bGIrT1B1anY0amFWbERRPT0K"
     }
   }
 }
