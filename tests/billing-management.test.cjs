@@ -72,3 +72,15 @@ test('admin permission failure does not display any queue record',async()=>{
   assert.equal(t.calls[0].name,'moadoom_admin_billing_refunds');assert.match(t.root.textContent,/결과를 확인하지 못했습니다/);
   assert.equal(t.root.querySelectorAll('article').length,0);
 });
+
+test('a member sees failed renewal and unresolved processing as different states',async()=>{
+  const t=setup(async()=>({data:{...empty(),runtime_status:'past_due'}}));await t.view.load('member-a');
+  assert.match(t.root.textContent,/자동 재청구를 중단/);
+  const p=setup(async()=>({data:{...empty(),runtime_status:'active',processing:true}}));await p.view.load('member-a');
+  assert.match(p.root.textContent,/새 결제를 시도하지/);
+});
+test('operator monitoring reports a stalled worker without announcing successful processing',async()=>{
+  const t=setup(async name=>({data:name==='moadoom_admin_billing_refunds'?[]:{modes:[{mode:'test',enabled:true,renewals_enabled:false,worker_stale:true}],waiting:1,attention:1,failed:0,refund_requests:0}}),true);
+  await t.view.load('operator');assert.match(t.root.textContent,/다시 로그인/);
+  await t.view.load('member-a');assert.match(t.root.textContent,/15분 이상 응답 없음/);assert.match(t.root.textContent,/확인 필요 1건/);
+});

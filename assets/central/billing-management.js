@@ -52,6 +52,8 @@
       const summary=element('div',undefined,'billing-summary');
       const label=s.status==='none'?'유료 구독 없음':s.status==='ended'?'구독 종료':s.cancel_at_period_end?'해지 예약됨':s.status==='past_due'?'결제 확인 필요':'구독 이용 중';
       summary.append(element('strong',label));
+      if(data.processing)summary.append(element('p','결제 처리 결과를 확인하고 있습니다. 새 결제를 시도하지 말고 상태를 새로고침해 주세요.'));
+      else if(data.runtime_status==='past_due')summary.append(element('p','결제가 승인되지 않아 자동 재청구를 중단했습니다. 카드사에 확인하거나 고객센터로 문의해 주세요. 기존에 결제한 이용기간과 별도 지급 이용권은 유지됩니다.'));
       if(s.period_end&&s.status!=='ended')summary.append(element('p','이용기간 종료: '+C.kst(s.period_end)+' (한국 시간)'));
       if(s.cancel_at_period_end)summary.append(element('p','다음 자동결제를 중단하도록 해지 예약됐습니다. 남은 이용기간은 유지됩니다.'));
       if(data.payments_enabled!==true)summary.append(element('p','현재 새 결제는 받지 않습니다. 기존 무료체험·이용권은 그대로 유지됩니다.','muted'));
@@ -77,7 +79,15 @@
       if(busy&&id===userId)return;
       const ticket=++version;userId=id;busy=true;latest=null;
       refresh.hidden=false;refresh.disabled=true;content.replaceChildren();status.textContent='결제 상태를 확인하고 있습니다.';
-      try {const data=await rpc(admin?'moadoom_admin_billing_refunds':'moadoom_my_billing',undefined,id);if(ticket!==version)return;paint(data);status.textContent='';}
+      try {const data=await rpc(admin?'moadoom_admin_billing_refunds':'moadoom_my_billing',undefined,id);if(ticket!==version)return;paint(data);status.textContent='';
+        if(admin){
+          const health=await rpc('moadoom_admin_pay_health',undefined,id);if(ticket!==version)return;
+          const panel=element('section',undefined,'billing-summary');panel.append(element('h3','결제 운영 상태'));
+          for(const m of health.modes||[])panel.append(element('p',(m.mode==='live'?'실결제':'테스트')+' · 신규 결제 '+(m.enabled?'허용':'잠금')+' · 자동갱신 '+(m.renewals_enabled?'허용':'중단')+' · 작업 확인 '+(m.worker_stale?(m.enabled?'15분 이상 응답 없음 — 점검 필요':'미가동'):'정상')+' · '+C.kst(m.last_worker_at)));
+          panel.append(element('p','처리 대기 '+health.waiting+'건 · 확인 필요 '+health.attention+'건 · 실패 '+health.failed+'건 · 환불 요청 '+health.refund_requests+'건'),element('p','실패·장기 미확인 건은 상점관리자와 원장을 대조하세요. 중복 주문을 만들지 마세요. 이 화면은 새로고침 시 조회되며 별도 경고 이메일은 발송하지 않습니다.'));
+          content.append(panel);
+        }
+      }
       catch(e){if(ticket===version){content.replaceChildren();status.textContent=errorText(e);}}
       finally{if(ticket===version){busy=false;refresh.disabled=false;}}
     }
