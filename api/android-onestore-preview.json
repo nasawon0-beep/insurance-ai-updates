@@ -1,17 +1,17 @@
 {
   "platform": "android",
   "channel": "direct-stable",
-  "versionName": "1.0.4",
-  "versionCode": 6,
+  "versionName": "1.0.5",
+  "versionCode": 7,
   "packageName": "com.flowon.moadoom",
   "releaseType": "release",
   "minimumAndroid": "8.0",
   "storeApprovalVerified": false,
-  "downloadUrl": "https://github.com/nasawon0-beep/insurance-ai/releases/download/android-onestore-1.0.4/Moadoom_ONESTORE_1.0.4_release.apk",
-  "fileName": "Moadoom_ONESTORE_1.0.4_release.apk",
-  "fileSize": 34620676,
+  "downloadUrl": "https://github.com/nasawon0-beep/insurance-ai/releases/download/android-onestore-1.0.5/Moadoom_ONESTORE_1.0.5_release.apk",
+  "fileName": "Moadoom_ONESTORE_1.0.5_release.apk",
+  "fileSize": 34620652,
   "checksum": {
-    "sha256": "1b09f48d9100eefa341c452d2260a9d39a367f38ebe266648ae771222535722c"
+    "sha256": "6f607b1b361d9c3c3a538e168e99c870387cc1befbfa0426db534327197dfdf4"
   },
   "signingCertificateSha256": "c8e12a79f587284fe2571363dd07344fc4fb50bb9e11a507f7468c69c3cdf28a",
   "compatiblePc": {
