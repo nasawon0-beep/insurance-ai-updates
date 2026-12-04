@@ -1,0 +1,23 @@
+{
+  "platform": "android",
+  "channel": "onestore-signed-preview",
+  "versionName": "1.0.3",
+  "versionCode": 5,
+  "packageName": "com.flowon.moadoom",
+  "releaseType": "release",
+  "minimumAndroid": "8.0",
+  "storeApprovalVerified": false,
+  "downloadUrl": "https://github.com/nasawon0-beep/insurance-ai/releases/download/android-onestore-1.0.3-build5/Moadoom_ONESTORE_1.0.3_build5_release.apk",
+  "fileName": "Moadoom_ONESTORE_1.0.3_build5_release.apk",
+  "fileSize": 34620676,
+  "checksum": {
+    "sha256": "4af109735294b8eaa313c2db2b37baa1cbe13278a5300556956b9c04d6b18ceb"
+  },
+  "signingCertificateSha256": "c8e12a79f587284fe2571363dd07344fc4fb50bb9e11a507f7468c69c3cdf28a",
+  "compatiblePc": {
+    "version": "2.5.34",
+    "channel": "preview",
+    "downloadUrl": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.34-windows/Insurance_AI_2.5.34_x64-setup.exe"
+  },
+  "automaticTrialReplacement": false
+}
