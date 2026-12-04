@@ -11,13 +11,13 @@ WINDOWS = ROOT / "api" / "windows.json"
 WINDOWS_LATEST = ROOT / "api" / "windows-latest.json"
 WINDOWS_TEST = ROOT / "api" / "windows-brand-test.json"
 LOGO = ROOT / "assets" / "brand" / "moadoom-icon-b.svg"
-RELEASE_TAG = "v2.5.33-windows"
+RELEASE_TAG = "v2.5.34-windows"
 ANDROID_RELEASE_TAG = "android-phase20-profile"
-WINDOWS_ASSET = "Insurance_AI_2.5.33_x64-setup.exe"
+WINDOWS_ASSET = "Insurance_AI_2.5.34_x64-setup.exe"
 ANDROID_ASSET = "Moadoom_Android_1.0.0-phase20_debug.apk"
-WINDOWS_URL = 'https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.33-windows/Insurance_AI_2.5.33_x64-setup.exe'
+WINDOWS_URL = 'https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.34-windows/Insurance_AI_2.5.34_x64-setup.exe'
 ANDROID_URL = f"https://github.com/nasawon0-beep/insurance-ai/releases/download/{ANDROID_RELEASE_TAG}/{ANDROID_ASSET}"
-WINDOWS_SIGNATURE = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEh4Z1hPVFEyajV0UEtZWmdOQ0NxUWxBR0VhdXd2czRwTlJWSStXR1FrSUFmUlZRRjVTRTNEcnpSWndKTlRWdjB0QnFNUTAzT2FGTHRtM2wwMjB1L3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzAzODE1CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zM194NjQtc2V0dXAuZXhlCkV5SG1WVGxHVXZEM1YySVZWU2YyVGVQbHpyVFJ5bmhKZStSOHpXeUM4emZGVlNHUlZwSGR5dG8rSUxmbU9mZkNvN0tuUTJ3bGIrT1B1anY0amFWbERRPT0K"
+WINDOWS_SIGNATURE = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEZtK3RrYlpHSlZTeGNqTG03TE9RZHRGaTQ1aTdtNkc0NnZ2c1l1VHFWeU9Vb29JTXFoZzdOVDlPSXFnQnJiR2x0bGNqaGhPc2d1VEFKa3hOV0RZd0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzA5MDk4CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zNF94NjQtc2V0dXAuZXhlClFReHVrZW1CZVprYjVNRnNTbUZEOHhtN255ellOSWNWMVVNQW1OSnNoWlFvZkM4Y3I5YUVIQURRNldRNHJxSW0vMHA1UC9OZ3hHMFR5WHFVUTh2RUJBPT0K"
 WINDOWS_TEST_TAG = "v2.5.5-brand-b-test.2"
 WINDOWS_TEST_ASSET = "Moadoom_2.5.5_brand-b-test.2_x64-setup.exe"
 
@@ -35,13 +35,13 @@ def test_original_b_logo_is_preserved_and_selected_m_logo_is_referenced() -> Non
 def test_windows_stable_and_updater_metadata_match_verified_setup() -> None:
     stable = json.loads(WINDOWS.read_text(encoding="utf-8"))
     latest = json.loads(WINDOWS_LATEST.read_text(encoding="utf-8"))
-    assert stable["version"] == "2.5.33"
+    assert stable["version"] == "2.5.34"
     assert stable["url"] == WINDOWS_URL
     assert stable["fileName"] == WINDOWS_ASSET
-    assert stable["fileSize"] == "204,143,149 bytes"
-    assert stable["checksum"]["sha256"] == "5dfe50d1f9875984160747d85d8c5e763c4e19f934b20ccdb91603f26fec273a"
+    assert stable["fileSize"] == "204,144,860 bytes"
+    assert stable["checksum"]["sha256"] == "a2c621deb65e71ce87dbf3213f272387b905856a5b5aaaf90ad5153aa86398a6"
     assert stable["signature"] == WINDOWS_SIGNATURE
-    assert latest["version"] == "v2.5.33"
+    assert latest["version"] == "v2.5.34"
     assert set(latest["platforms"]) == {"windows-x86_64"}
     updater = latest["platforms"]["windows-x86_64"]
     assert updater["url"] == WINDOWS_URL
@@ -78,7 +78,7 @@ def test_android_metadata_is_explicitly_phase20_debug_beta() -> None:
 def test_windows_stable_is_separate_from_old_brand_test_candidate() -> None:
     stable = json.loads(WINDOWS.read_text(encoding="utf-8"))
     candidate = json.loads(WINDOWS_TEST.read_text(encoding="utf-8"))
-    assert stable["version"] == "2.5.33"
+    assert stable["version"] == "2.5.34"
     assert stable["url"] == WINDOWS_URL
     assert candidate["channel"] == "brand-test"
     assert candidate["internalVersion"] == "2.5.5"
@@ -89,7 +89,7 @@ def test_windows_stable_is_separate_from_old_brand_test_candidate() -> None:
     assert candidate["downloadUrl"].endswith("/" + WINDOWS_TEST_ASSET)
 
 
-def test_formal_preview_is_downloadable_without_replacing_trial_or_stable_feeds() -> None:
+def test_android_preview_uses_stable_pc_without_replacing_trial_feed() -> None:
     html = INDEX.read_text(encoding="utf-8")
     preview = json.loads((ROOT / "api/android-onestore-preview.json").read_text(encoding="utf-8"))
     assert preview["versionName"] == "1.0.3" and preview["versionCode"] == 5
@@ -101,6 +101,9 @@ def test_formal_preview_is_downloadable_without_replacing_trial_or_stable_feeds(
     assert f'href="{preview["downloadUrl"]}"' in html
     assert f'href="{preview["compatiblePc"]["downloadUrl"]}"' in html
     assert preview["compatiblePc"]["version"] == "2.5.34"
+    assert preview["compatiblePc"]["channel"] == "stable"
+    assert preview["compatiblePc"]["downloadUrl"] == WINDOWS_URL
+    assert "‘지금 업데이트’ 또는 ‘나중에’" in html
     assert f'href="{WINDOWS_URL}"' in html
     assert html.count('<article class="download-card">') == 2
     assert "api/android-onestore-preview.json" in html
@@ -109,7 +112,7 @@ def test_formal_preview_is_downloadable_without_replacing_trial_or_stable_feeds(
         assert notice in html
     assert "untagged-" not in html
     assert json.loads(ANDROID.read_text(encoding="utf-8"))["versionCode"] == 20
-    assert json.loads(WINDOWS.read_text(encoding="utf-8"))["version"] == "2.5.33"
+    assert json.loads(WINDOWS.read_text(encoding="utf-8"))["version"] == "2.5.34"
 
 
 def test_smooth_scroll_does_not_intercept_download_buttons() -> None:
