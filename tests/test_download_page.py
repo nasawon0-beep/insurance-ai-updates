@@ -96,7 +96,10 @@ def test_android_direct_release_uses_stable_pc_without_replacing_trial_feed() ->
     assert direct["packageName"] == "com.flowon.moadoom"
     assert direct["releaseType"] == "release"
     assert direct["channel"] == "direct-stable"
-    assert direct["storeApprovalVerified"] is False
+    assert direct["storeApprovalVerified"] is True
+    assert direct["storePublished"] is True
+    assert direct["storeUrl"] == "https://m.onestore.co.kr/v2/ko-kr/app/0001013779"
+    assert f'href="{direct["storeUrl"]}" id="android-store-download"' in html
     assert direct["automaticTrialReplacement"] is False
     assert direct["checksum"]["sha256"] == "6f607b1b361d9c3c3a538e168e99c870387cc1befbfa0426db534327197dfdf4"
     assert f'href="{direct["downloadUrl"]}"' in html
@@ -109,7 +112,7 @@ def test_android_direct_release_uses_stable_pc_without_replacing_trial_feed() ->
     assert html.count('<article class="download-card">') == 2
     assert "api/android-onestore-preview.json" in html
     assert "url:'api/android.json'" not in html
-    for notice in ("Android 1.0.5 정식 직접 설치판", "1.0.5 · 빌드 7", "자동 교체되지 않습니다", "시험 앱을 삭제하지 말고", "휴대폰 잠금 설정하고 계속", "같은 계정", "알 수 없는 앱 설치"):
+    for notice in ("Android 1.0.5가 원스토어에 정식 출시", "1.0.5 · 빌드 7", "자동 교체되지 않습니다", "시험 앱을 삭제하지 말고", "휴대폰 잠금 설정하고 계속", "같은 계정", "알 수 없는 앱 설치"):
         assert notice in html
     assert "Android 베타" not in html and "사전 설치판" not in html
     assert "untagged-" not in html
