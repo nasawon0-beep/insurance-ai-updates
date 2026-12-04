@@ -1,11 +1,11 @@
 {
-  "version": "v2.5.34",
-  "notes": "모아둠 2.5.34 · 같은 계정의 Android 앱과 연결할 때 현재 PC 자료를 유지한 채 다시 연결할 수 있도록 안내합니다. KB 고액암 부족액은 원본 진단표에서 확인해 주세요. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
-  "pub_date": "2026-12-04T07:20:54Z",
+  "version": "v2.5.35",
+  "notes": "모아둠 2.5.35 · KB 진단표 기준 가입금액과 부족액을 미리보기·저장된 보장분석·AI 문의에 표시합니다. 보험 구분별 금액을 펼쳐보고 서로 다른 자동차보험 만기를 구분할 수 있습니다. 이전 저장 건에 진단표 금액이 없으면 원본 PDF를 다시 분석해 주세요. 기존 자료 전환 시 소유권 확인이 필요할 수 있습니다. 실기기 업데이트 자료보존 최종 확인 중입니다. 자료가 안 보이면 초기화·재등록하지 말고 문의해 주세요. 실폰 동기화 전체 검증은 완료되지 않았습니다.",
+  "pub_date": "2026-12-04T09:38:09Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.34-windows/Insurance_AI_2.5.34_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEZtK3RrYlpHSlZTeGNqTG03TE9RZHRGaTQ1aTdtNkc0NnZ2c1l1VHFWeU9Vb29JTXFoZzdOVDlPSXFnQnJiR2x0bGNqaGhPc2d1VEFKa3hOV0RZd0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzA5MDk4CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zNF94NjQtc2V0dXAuZXhlClFReHVrZW1CZVprYjVNRnNTbUZEOHhtN255ellOSWNWMVVNQW1OSnNoWlFvZkM4Y3I5YUVIQURRNldRNHJxSW0vMHA1UC9OZ3hHMFR5WHFVUTh2RUJBPT0K"
+      "url": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.35-windows/Insurance_AI_2.5.35_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbExZTUxoMUJCbVhnYUtxTEI4Z01ObmdTWFRnU1FDVVh5STZodGw5dFJMbzBsMFR2K1N3cTU4a1JpV1RIQ1RtUzRtdVhmaThTOWdTOWtEZWpzMENpRGdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzc2NDU5CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zNV94NjQtc2V0dXAuZXhlCnlUbGRIYWFNbGNvdEVDZE5pVjRXMUwyeEdqV1JDbVZCR3k3S0E5VnVvYVlyWGsveUxOMVZZU2ZzbkFJNk02MWhHbHpaVU9uWkRyMjIxU0Z1UXNrN0FBPT0K"
     }
   }
 }

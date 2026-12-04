@@ -11,13 +11,13 @@ WINDOWS = ROOT / "api" / "windows.json"
 WINDOWS_LATEST = ROOT / "api" / "windows-latest.json"
 WINDOWS_TEST = ROOT / "api" / "windows-brand-test.json"
 LOGO = ROOT / "assets" / "brand" / "moadoom-icon-b.svg"
-RELEASE_TAG = "v2.5.34-windows"
+RELEASE_TAG = "v2.5.35-windows"
 ANDROID_RELEASE_TAG = "android-phase20-profile"
-WINDOWS_ASSET = "Insurance_AI_2.5.34_x64-setup.exe"
+WINDOWS_ASSET = "Insurance_AI_2.5.35_x64-setup.exe"
 ANDROID_ASSET = "Moadoom_Android_1.0.0-phase20_debug.apk"
-WINDOWS_URL = 'https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.34-windows/Insurance_AI_2.5.34_x64-setup.exe'
+WINDOWS_URL = 'https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.35-windows/Insurance_AI_2.5.35_x64-setup.exe'
 ANDROID_URL = f"https://github.com/nasawon0-beep/insurance-ai/releases/download/{ANDROID_RELEASE_TAG}/{ANDROID_ASSET}"
-WINDOWS_SIGNATURE = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbEZtK3RrYlpHSlZTeGNqTG03TE9RZHRGaTQ1aTdtNkc0NnZ2c1l1VHFWeU9Vb29JTXFoZzdOVDlPSXFnQnJiR2x0bGNqaGhPc2d1VEFKa3hOV0RZd0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzA5MDk4CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zNF94NjQtc2V0dXAuZXhlClFReHVrZW1CZVprYjVNRnNTbUZEOHhtN255ellOSWNWMVVNQW1OSnNoWlFvZkM4Y3I5YUVIQURRNldRNHJxSW0vMHA1UC9OZ3hHMFR5WHFVUTh2RUJBPT0K"
+WINDOWS_SIGNATURE = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa2tvZmJNSGFpbExZTUxoMUJCbVhnYUtxTEI4Z01ObmdTWFRnU1FDVVh5STZodGw5dFJMbzBsMFR2K1N3cTU4a1JpV1RIQ1RtUzRtdVhmaThTOWdTOWtEZWpzMENpRGdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzc2NDU5CWZpbGU6SW5zdXJhbmNlIEFJXzIuNS4zNV94NjQtc2V0dXAuZXhlCnlUbGRIYWFNbGNvdEVDZE5pVjRXMUwyeEdqV1JDbVZCR3k3S0E5VnVvYVlyWGsveUxOMVZZU2ZzbkFJNk02MWhHbHpaVU9uWkRyMjIxU0Z1UXNrN0FBPT0K"
 WINDOWS_TEST_TAG = "v2.5.5-brand-b-test.2"
 WINDOWS_TEST_ASSET = "Moadoom_2.5.5_brand-b-test.2_x64-setup.exe"
 
@@ -35,13 +35,13 @@ def test_original_b_logo_is_preserved_and_selected_m_logo_is_referenced() -> Non
 def test_windows_stable_and_updater_metadata_match_verified_setup() -> None:
     stable = json.loads(WINDOWS.read_text(encoding="utf-8"))
     latest = json.loads(WINDOWS_LATEST.read_text(encoding="utf-8"))
-    assert stable["version"] == "2.5.34"
+    assert stable["version"] == "2.5.35"
     assert stable["url"] == WINDOWS_URL
     assert stable["fileName"] == WINDOWS_ASSET
-    assert stable["fileSize"] == "204,144,860 bytes"
-    assert stable["checksum"]["sha256"] == "a2c621deb65e71ce87dbf3213f272387b905856a5b5aaaf90ad5153aa86398a6"
+    assert stable["fileSize"] == "204,108,363 bytes"
+    assert stable["checksum"]["sha256"] == "315d501587085ce3aa73d64c27546eed3e78ab868b2addc48eed9c16a959d6ee"
     assert stable["signature"] == WINDOWS_SIGNATURE
-    assert latest["version"] == "v2.5.34"
+    assert latest["version"] == "v2.5.35"
     assert set(latest["platforms"]) == {"windows-x86_64"}
     updater = latest["platforms"]["windows-x86_64"]
     assert updater["url"] == WINDOWS_URL
@@ -78,7 +78,7 @@ def test_android_metadata_is_explicitly_phase20_debug_beta() -> None:
 def test_windows_stable_is_separate_from_old_brand_test_candidate() -> None:
     stable = json.loads(WINDOWS.read_text(encoding="utf-8"))
     candidate = json.loads(WINDOWS_TEST.read_text(encoding="utf-8"))
-    assert stable["version"] == "2.5.34"
+    assert stable["version"] == "2.5.35"
     assert stable["url"] == WINDOWS_URL
     assert candidate["channel"] == "brand-test"
     assert candidate["internalVersion"] == "2.5.5"
@@ -101,7 +101,7 @@ def test_android_direct_release_uses_stable_pc_without_replacing_trial_feed() ->
     assert direct["checksum"]["sha256"] == "6f607b1b361d9c3c3a538e168e99c870387cc1befbfa0426db534327197dfdf4"
     assert f'href="{direct["downloadUrl"]}"' in html
     assert f'href="{direct["compatiblePc"]["downloadUrl"]}"' in html
-    assert direct["compatiblePc"]["version"] == "2.5.34"
+    assert direct["compatiblePc"]["version"] == "2.5.35"
     assert direct["compatiblePc"]["channel"] == "stable"
     assert direct["compatiblePc"]["downloadUrl"] == WINDOWS_URL
     assert "‘지금 업데이트’ 또는 ‘나중에’" in html
@@ -114,7 +114,7 @@ def test_android_direct_release_uses_stable_pc_without_replacing_trial_feed() ->
     assert "Android 베타" not in html and "사전 설치판" not in html
     assert "untagged-" not in html
     assert json.loads(ANDROID.read_text(encoding="utf-8"))["versionCode"] == 20
-    assert json.loads(WINDOWS.read_text(encoding="utf-8"))["version"] == "2.5.34"
+    assert json.loads(WINDOWS.read_text(encoding="utf-8"))["version"] == "2.5.35"
 
 
 def test_smooth_scroll_does_not_intercept_download_buttons() -> None:

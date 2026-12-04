@@ -15,9 +15,9 @@
   },
   "signingCertificateSha256": "c8e12a79f587284fe2571363dd07344fc4fb50bb9e11a507f7468c69c3cdf28a",
   "compatiblePc": {
-    "version": "2.5.34",
+    "version": "2.5.35",
     "channel": "stable",
-    "downloadUrl": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.34-windows/Insurance_AI_2.5.34_x64-setup.exe"
+    "downloadUrl": "https://github.com/nasawon0-beep/insurance-ai/releases/download/v2.5.35-windows/Insurance_AI_2.5.35_x64-setup.exe"
   },
   "automaticTrialReplacement": false
 }
